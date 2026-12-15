@@ -399,7 +399,7 @@ table.dk{width:100%;border-collapse:collapse;font-size:14.5px}
       <p class="verdict" id="verdict"></p>
       <div class="kpis" id="kpis"></div>
       <div class="big-stk" id="allStk"></div>
-      <div class="leg"><span><i class="l-sicher"></i>sicher (kommt erst in 3+ Tagen wieder)</span><span><i class="l-gut"></i>gut</span><span><i class="l-wack"></i>wackelig</span><span><i class="l-neu"></i>neu</span></div>
+      <div class="leg"><span><i class="l-sicher"></i>sicher (kommt erst in 3+ Tagen wieder)</span><span><i class="l-gut"></i>gut</span><span><i class="l-wack"></i>wackelig (zuletzt Nochmal oder Schwer)</span><span><i class="l-neu"></i>neu</span></div>
       <p class="sec">Die letzten 7 Tage</p>
       <div class="week" id="week"></div>
       <div class="leg"><span><i style="background:var(--co)"></i>gewusst</span><span><i style="background:var(--rd)"></i>Nochmal</span></div>
@@ -819,7 +819,7 @@ const isNew=c=>!st(c);
 const inLearn=c=>{const x=st(c);return !!x&&(x.s==='learn'||x.s==='relearn');};
 const dueToday=(c,t)=>{const x=st(c);if(!x)return false;return x.due<dayStart(t)+DAY;};
 const newToday=t=>{const k=dayStart(t);return S.h.filter(h=>h[3]===1&&h[0]*1000>=k).length;};
-const level=c=>{const x=st(c);if(!x)return 'neu';if(x.s!=='review'||x.lg===1)return 'wack';return x.ivl>=3?'sicher':'gut';};
+const level=c=>{const x=st(c);if(!x)return 'neu';if(x.s!=='review'||x.lg<=2)return 'wack';return x.ivl>=3?'sicher':'gut';};
 const counts=(cards,t,limitNew)=>{let n=0,l=0,r=0;cards.forEach(c=>{const x=st(c);if(!x)n++;else if(dueToday(c,t)){if(x.s==='review')r++;else l++;}});
   if(limitNew)n=Math.min(n,Math.max(0,NEWLIMIT-newToday(t)));return {n,l,r};};
 
@@ -835,7 +835,7 @@ const setHash=h=>{try{if(location.hash!=='#'+h)history.replaceState(null,'','#'+
 const stkHtml=cards=>{const n=cards.length||1,c={sicher:0,gut:0,wack:0,neu:0};cards.forEach(x=>c[level(x)]++);
   return `<span class="stk" role="img" aria-label="${c.sicher} sicher, ${c.gut} gut, ${c.wack} wackelig, ${c.neu} neu">${['sicher','gut','wack','neu'].map(k=>c[k]?`<i class="l-${k}" style="width:${c[k]/n*100}%"></i>`:'').join('')}</span>`;};
 const goBtn=(label,count,cls,fn,dis)=>{const b=document.createElement('button');b.type='button';if(cls)b.className=cls;b.disabled=!!dis;b.innerHTML=`${label}<span>${count} Karten</span>`;b.addEventListener('click',fn);return b;};
-const hardCards=()=>ALL.filter(c=>{const x=st(c);return x&&level(c)!=='sicher'&&(x.miss>0||x.lg<=2);});
+const hardCards=()=>ALL.filter(c=>level(c)==='wack');
 const renderHome=()=>{const t=now(),k=counts(ALL,t,true);
   $('tNew').textContent=k.n;$('tLrn').textContent=k.l;$('tRev').textContent=k.r;
   const any=k.n+k.l+k.r>0;$('todayBtn').disabled=!any;
@@ -859,7 +859,7 @@ const orderDue=(cards,t)=>{const lrn=[],rev=[],nw=[];cards.forEach(c=>{const x=s
 const startToday=()=>{const t=now(),o=orderDue(ALL,t),nl=Math.max(0,NEWLIMIT-newToday(t));
   begin([...o.rev,...o.nw.slice(0,nl)],o.lrn,'Heute lernen',false);};
 const start=(cards,title)=>{const t=now(),o=orderDue(cards,t);let main=[...o.rev,...o.nw],early=false;
-  if(!main.length&&!o.lrn.length){main=cards.slice().sort((a,b)=>(st(a)?st(a).due:0)-(st(b)?st(b).due:0));early=true;}
+  if(!main.length){const rest=cards.filter(c=>st(c)&&!dueToday(c,t)).sort((a,b)=>st(a).due-st(b).due);if(rest.length){main=rest;early=true;}}
   begin(main,o.lrn,title+(early?' · Vorauslernen':''),early);};
 const begin=(main,lrn,title,early)=>{if(!main.length&&!lrn.length)return;
   SES={title,main:main.slice(),lrn:lrn.slice(),total:main.length+lrn.length,answers:0,g:{1:0,2:0,3:0,4:0},early};
