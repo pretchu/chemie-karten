@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chemie Runde 6</title>
+<meta name="description" content="Chemie Runde 6: Erklär-Aufgaben und Kurz-Checks zu den Baustellen aus Runde 5, mit Periodensystem. Jede Aufgabe hat nur einen Versuch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap">
+<style>
+/* VOICE: a friendly, tidy school worksheet; encouraging, never childish.
+   IDEA: the son's own Karo-Heft, one chapter per Heft page, with a page checklist at the top so he can see every sheet is in.
+   PICTURE: an Erlenmeyer flask in the header, the nine GHS pictograms cut from his Heft, a redrawn Aggregatzustand diagram.
+   COLOUR and TYPE: white paper, ink navy, Heft green #2b8a3e, pen blue #2547b8, Heft red, yellow highlighter; Kalam + Atkinson Hyperlegible.
+   LAYOUT: one 860px paper column, sticky score bar, tasks stacked, one column under 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f6,#10131c);--paper:light-dark(#ffffff,#181d2a);--ink:light-dark(#1c2748,#e7ebf5);--muted:light-dark(#5b6684,#9aa4bd);
+--line:light-dark(#c3cbdb,#39415a);--grid:light-dark(#e9edf4,#1f2536);--green:light-dark(#2b8a3e,#6fcf82);--blue:light-dark(#2547b8,#93a9ff);
+--red:light-dark(#c62d29,#ff8a85);--ok-bg:light-dark(#e6f4e8,#16301d);--no-bg:light-dark(#fdeaea,#3a1b1d);--tip:light-dark(#fff6cc,#2e2a14);--yellow:#f6c624;
+--water:light-dark(#cde9ff,#24486b);--glass:light-dark(#1c2748,#c9d2e6);--dot:light-dark(#3b5bdb,#93a9ff);
+--hand:"Kalam","Noteworthy","Chalkboard SE",cursive;--body:"Atkinson Hyperlegible","Avenir Next","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 var(--body);overflow-x:clip}
+.paper{max-width:860px;margin:0 auto;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;padding:clamp(20px,4vw,48px) clamp(16px,4vw,52px) 64px;min-height:100vh}
+header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.eyebrow{margin:0;color:var(--muted);font-size:14px}
+h1{margin:2px 0 0;font:700 clamp(34px,6vw,48px)/1.05 var(--hand);color:var(--green);text-decoration:underline 3px;text-underline-offset:8px;text-wrap:balance}
+.hero{width:110px;height:auto}
+.lead{margin:18px 0 0;max-width:64ch}
+.bar{position:sticky;top:0;z-index:5;margin:18px -8px 0;padding:10px 8px;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(4px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.meter{flex:1 1 200px;height:12px;border-radius:6px;background:var(--grid);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
+.score{font-weight:700;color:var(--blue);white-space:nowrap}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px;background:var(--paper)}
+.box h2{margin:0 0 6px;font:700 22px/1.2 var(--hand);color:var(--blue)}
+.toc{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.toc li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line)}
+.toc li:last-child{border-bottom:0}
+.toc .dt{font-weight:700;color:var(--blue);white-space:nowrap}
+.toc a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.toc .k{color:var(--muted);font-size:14px;white-space:nowrap}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.dl button{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;text-align:left}
+.dl small{display:block;color:var(--muted);font-weight:400}
+details.pt{border-color:var(--green)}
+details.pt summary{cursor:pointer;font:700 20px/1.3 var(--hand);color:var(--green);min-height:44px;display:flex;align-items:center}
+details.pt ol{padding-left:22px;margin:6px 0}
+.chapter{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:48px 0 4px;scroll-margin-top:70px}
+.chapter span{color:var(--muted);font-size:14px}
+.chapter h2{margin:0;font:700 clamp(26px,4vw,32px)/1.1 var(--hand);color:var(--green);text-decoration:underline 2px;text-underline-offset:6px}
+.chapter .d{margin-left:auto}
+section.task{margin-top:26px;padding:16px 16px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.th{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--blue);padding-bottom:4px;margin-bottom:10px;flex-wrap:wrap}
+.th b{color:var(--blue);font-size:13px;white-space:nowrap}
+.th h3{margin:0;flex:1;font:700 22px/1.2 var(--hand);color:var(--blue)}
+.th .p{color:var(--muted);font-size:14px;white-space:nowrap}
+p{margin:6px 0}
+.hint{color:var(--muted);font-size:14.5px}
+.notheft{display:inline-block;border:1.5px dashed var(--red);color:var(--red);border-radius:6px;padding:0 8px;font-size:13.5px;font-weight:700}
+button{font:inherit;font-size:15.5px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.main{background:var(--blue);color:var(--paper)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.res{font-weight:700}
+.res.good{color:var(--green)}.res.mid{color:var(--blue)}
+.src{margin:2px 0 10px;padding:3px 0 3px 9px;border-left:3px solid var(--yellow);color:var(--muted);font-size:14px}.src b{color:var(--ink)}
+.legend{margin:10px 0 0;font-size:14px;color:var(--muted)}.legend b{color:var(--ink)}
+.sync{margin:6px 0 0;font-size:14px;color:var(--muted)}.sync.ok{color:var(--green)}.sync.warn{color:var(--red)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:96px;resize:vertical;line-height:1.5}
+.right{border-color:var(--green)!important;background:var(--ok-bg)!important}
+.wrong{border-color:var(--red)!important;background:var(--no-bg)!important}
+.fix{color:var(--green);font-weight:700;font-size:14.5px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.row>div,.cell,.nums label>div{display:grid;gap:2px;justify-items:start}
+.row>div>select,.row>div>input,.cell>select{width:100%}
+.sub{font:700 17px/1.3 var(--body);color:var(--ink);margin:16px 0 4px}
+.bank{border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
+.bank b{font-family:var(--hand);color:var(--blue);font-size:18px;margin-right:6px}
+.cloze{line-height:2.7}
+.cloze select{min-height:40px;padding:4px 8px}
+.cloze input{width:170px;min-height:40px;padding:4px 8px}
+.cloze .fix{margin:0 6px 0 2px}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:14px;color:var(--muted)}
+td select,td input{width:100%}
+.ghs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:8px 0 12px}
+.ghs figure{margin:0;display:grid;justify-items:center;gap:2px;border:1.5px solid var(--line);border-radius:10px;padding:8px 4px 6px;background:#fff}
+.ghs img{width:72px;height:72px}
+.ghs figcaption{font:700 17px/1 var(--body);color:#2547b8}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.picks button{border-color:var(--line);color:var(--ink);font-weight:400;border-radius:22px}
+.picks button.sel{background:var(--yellow);border-color:var(--yellow);color:#1c2748;font-weight:700}
+.picks button.hit{background:var(--ok-bg);border-color:var(--green);color:var(--green);font-weight:700}
+.picks button.miss{border:2px dashed var(--green);color:var(--green)}
+.picks button.false{background:var(--no-bg);border-color:var(--red);color:var(--red);text-decoration:line-through}
+.agg{display:block;width:100%;max-width:600px;height:auto;margin:6px 0 10px}
+.lab4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.lab4 label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center}
+.lab4 label>b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--paper);font-weight:700}
+.lab4 label>div{display:grid;gap:2px}
+.g16 td{vertical-align:top}
+.g16 th[scope=row]{font:700 17px/1.2 var(--hand);color:var(--blue);white-space:nowrap}
+.g16 .cell{margin-bottom:8px}
+.g16 .cell small{color:var(--muted);font-size:13.5px}
+.g16 .empty{color:var(--muted);font-size:13.5px}
+.nums{display:grid;gap:8px}
+.nums label{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.nums input{width:90px;text-align:center}
+.f{font-family:var(--body);white-space:nowrap}
+.q{font-weight:700;margin:14px 0 4px}
+.model{display:none;margin-top:10px;background:var(--tip);border-radius:10px;padding:10px 12px;font-size:15.5px}
+.model.show{display:block}
+.model b{color:var(--green)}
+.foot{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px}
+@media(max-width:600px){.ghs{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}.ghs img{width:60px;height:60px}.cloze input{width:150px}header.top{grid-template-columns:1fr}.hero{width:80px}.dl,.lab4{grid-template-columns:minmax(0,1fr)}.row,.nums label{grid-template-columns:minmax(0,1fr)}.chapter .d{margin-left:0}
+.toc li{grid-template-columns:minmax(0,1fr)}.toc li{gap:0}
+.stack thead{display:none}.stack tr{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.stack td,.stack th{border:0;padding:0}.stack td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:13.5px}
+.g16 .empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* Runde 5 additions: periodic table, one-try lock */
+.rule{border:2px solid var(--red);border-radius:12px;padding:12px 14px;margin-top:16px;background:var(--no-bg)}
+.rule b{color:var(--red)}
+.bar a{font-weight:700;color:var(--blue);font-size:14.5px;white-space:nowrap}
+.pse-box{scroll-margin-top:70px}
+.pse-wrap{overflow-x:auto;margin:8px -4px 0;padding:2px 4px 8px}
+.pse{display:grid;grid-template-columns:20px repeat(18,minmax(36px,1fr));gap:2px;min-width:700px}
+.pse .gh{font:700 13px/1.1 var(--body);color:var(--muted);text-align:center;align-self:end;padding-bottom:3px}
+.pse .pl{font:700 13px/1 var(--body);color:var(--muted);display:grid;place-items:center}
+.pse .fl{font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;text-align:right;line-height:1.1}
+.pse .gap{height:6px}
+.pse button.el{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-rows:auto auto auto;align-content:start;justify-items:center;padding:2px 2px 3px;min-height:58px;border-radius:4px;color:#1c2748;border:1px solid rgba(28,39,72,.28);text-align:center}
+.pse .el .r1{width:100%;aspect-ratio:100/46;min-height:0;display:flex;align-items:center;justify-content:flex-end}
+.pse .el .dot,.pse-key .kdot{display:block;aspect-ratio:1;min-width:3px;border-radius:50%;background:#e3120b;box-shadow:0 0 0 .5px rgba(0,0,0,.35)}
+.pse .el .no{display:flex;align-items:center;justify-content:center;gap:1px;margin-top:1px}
+.pse .nt,.pse-key .nt{display:inline-grid;font-size:8.5px;line-height:1.05;text-align:right;font-weight:700}
+.pse .nt sup,.pse .nt sub,.pse-key .nt sup,.pse-key .nt sub{font-size:inherit;line-height:inherit;vertical-align:baseline}
+.pse .el b{font-size:15px;line-height:1.05}
+.pse .el .nm{font-size:8px;line-height:1.1;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;max-width:100%}
+.pse .el:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.pse .el.on{outline:3px solid var(--ink);outline-offset:1px}
+.c-nm,.pse .el.c-nm{background:#f7ee9c}.c-me,.pse .el.c-me{background:#aab4e2}.c-hm,.pse .el.c-hm{background:#bfe0a6}.c-eg,.pse .el.c-eg{background:#f6b2a3}
+.pse-key{display:grid;gap:6px;margin:10px 0 0;font-size:14.5px;line-height:1.4}
+.pse-key>span{display:block}
+.pse-key .ex{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;margin-right:4px;font:700 22px/1 var(--body);color:var(--ink)}
+.pse-key .ex .nt{font-size:11px}
+.pse-key .kdot{display:inline-block;width:14px;vertical-align:-2px;margin-right:4px}
+.pse-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;font-size:14.5px}
+.pse-leg span{display:inline-flex;align-items:center;gap:6px}
+.pse-leg i{width:18px;height:18px;border-radius:4px;border:1px solid rgba(28,39,72,.3)}
+.pse-info{min-height:26px;margin:8px 0 0;font-weight:700;color:var(--blue)}
+.ghs3{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 4px}
+.ghs3 figure{margin:0;display:grid;justify-items:center;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;background:var(--paper)}
+.ghs3 img{width:72px;height:72px;background:#fff;border-radius:6px}
+.ghs3 figcaption{font:700 15px/1 var(--body);color:var(--blue)}
+.ghs3 select{width:100%}
+.ghs3 .fix{text-align:center}
+button:disabled{opacity:.7;cursor:default}
+button.main:disabled{background:var(--muted);border-color:var(--muted)}
+select:disabled,input:disabled,textarea:disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.picks button:disabled{opacity:1}
+.res.warn{color:var(--red)}
+section.task.locked .th h3::after{content:" · gesperrt";font:400 13px var(--body);color:var(--muted)}
+[data-model][hidden]{display:none!important}
+@media(max-width:600px){.ghs3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pse.ion .io{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-rows:auto auto auto;align-content:start;justify-items:center;padding:2px 2px 3px;border-radius:4px;background:#fff;border:1px solid rgba(28,39,72,.28);color:#1c2748;text-align:center}
+.pse.ion .io:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+.pse.ion .io.on{outline:3px solid var(--ink);outline-offset:1px}
+.pse.ion .inm{font-size:7.5px;line-height:1.1;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;max-width:100%;min-height:2.2em}
+.pse.ion .ib{width:100%;aspect-ratio:100/84;min-height:0;display:flex;align-items:center}
+.pse.ion .il{width:100%;display:flex}
+.pse.ion .sl{display:grid;place-items:center;place-content:center;grid-template-columns:100%}
+.pse.ion .ib .sl{height:100%;grid-template-rows:100%}
+.pse.ion .ib .sl>*{grid-area:1/1}
+.at{display:block;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(28,39,72,.55);box-sizing:border-box}
+.at.lg{display:inline-block;width:16px;background:#fff}
+.pse.ion .isy b{font-size:11.5px;line-height:1.1}
+.pse.ion .il b{font-size:11.5px;line-height:1.15;white-space:nowrap}
+.pse.ion .il.dbl b{font-size:8.5px;line-height:1.1}
+.pse.ion .il sup{font-size:.68em;vertical-align:super;line-height:0}
+.ball{display:block;aspect-ratio:1;min-width:3px;border-radius:50%}
+.ball.ka{background:radial-gradient(circle at 35% 30%,#ffe3de 0,#ef5a50 42%,#b3231b 100%)}
+.ball.an{background:radial-gradient(circle at 35% 30%,#f0fbe9 0,#86d16a 42%,#3c9628 100%)}
+.ball.lg{display:inline-block;width:16px}
+.pse.ion .egn{display:grid;place-items:center;background:#f6b2a3;color:#1c2748;border-radius:4px;border:1px solid rgba(28,39,72,.28)}
+.pse.ion .egn span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px/1.2 var(--body);padding:6px 0}
+@media (max-width:600px){.pse{grid-template-columns:20px repeat(18,46px);min-width:0}.pse .el b{font-size:16px}.pse .nt{font-size:9px}}
+.pse-leg i.at{width:16px;height:16px;border-radius:50%;border:1.5px dashed rgba(28,39,72,.6);background:#fff}
+/* ---------- Runde 6 additions ---------- */
+#lock{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:var(--bg)}
+#lock .card{width:min(100%,460px);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:26px 22px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+#lock h1{font-size:clamp(32px,8vw,44px)}
+#lock form{display:grid;gap:10px;margin-top:18px}
+#lock label{font-weight:700}
+#lock input[type=password]{width:100%;font-size:18px}
+#lock .rm{display:flex;gap:10px;align-items:center;font-weight:400}
+#lock .rm input{width:22px;height:22px;min-height:0;accent-color:var(--blue)}
+#lockMsg{min-height:1.4em;margin:0;font-weight:700;color:var(--red)}
+.teil{margin:52px 0 0;padding:14px 16px;border-radius:12px;background:var(--blue);color:var(--paper);scroll-margin-top:70px}
+.teil h2{margin:0;font:700 clamp(26px,4vw,32px)/1.1 var(--hand)}
+.teil p{margin:6px 0 0;max-width:66ch}
+.gate{margin-top:16px;border:2px dashed var(--blue);border-radius:12px;padding:12px 14px;font-weight:700;color:var(--blue);background:var(--paper)}
+section.task.wait{opacity:.55}
+section.task.wait .actions .res{display:none}
+.flabel{font-weight:700;margin:14px 0 4px}
+.fimg{display:block;width:64px;height:64px;margin:4px 0 6px;background:#fff;border-radius:6px}
+section.task ul{margin:6px 0;padding-left:22px}
+.nach{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--grid);font-size:14.5px}
+.nach b{color:var(--green)}
+.chroma{display:block;width:100%;max-width:360px;height:auto;margin:14px 0 4px}
+table.stack.big td>b.f{font-size:20px}
+.send{border:2px solid var(--green);scroll-margin-top:70px}
+.send h2{color:var(--green)}
+.send textarea{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:220px}
+.send details{margin-top:10px}
+.send summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:40px;display:flex;align-items:center}
+.cardsum{margin:8px 0 0;padding:8px 12px;border-left:4px solid var(--yellow);background:var(--tip);border-radius:6px;font-size:15px}
+.done-box{margin-top:18px;border:2px solid var(--green);border-radius:12px;padding:12px 14px;background:var(--ok-bg);font-weight:700}
+.done-box a{color:var(--blue)}
+.steps{margin:6px 0 0;padding-left:22px}
+.steps li{margin:3px 0}
+</style>
+</head>
+<body>
+
+<section id="lock" hidden>
+  <div class="card">
+    <p class="eyebrow">Chemie · Runde 6</p>
+    <h1>Sitzt es jetzt?</h1>
+    <p>Dasselbe Passwort wie bei den Karteikarten.</p>
+    <form id="lockForm" autocomplete="off">
+      <label for="pw">Passwort</label>
+      <input type="password" id="pw" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <label class="rm"><input type="checkbox" id="remember" checked> Auf diesem Gerät merken</label>
+      <button type="submit" class="main">Öffnen</button>
+      <p id="lockMsg" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<main class="paper" id="app" hidden>
+<header class="top">
+  <div>
+    <p class="eyebrow">Chemie · Runde 6 · deine Baustellen aus Runde 5</p>
+    <h1>Sitzt es jetzt?</h1>
+  </div>
+  <svg class="hero" viewBox="0 0 120 130" aria-hidden="true">
+    <path d="M47 12H73M51 12V50L22 110Q18 122 32 122H88Q102 122 98 110L69 50V12" fill="none" stroke="var(--glass)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35 84H85L96 108Q99 118 88 118H32Q21 118 24 108Z" fill="var(--water)"/>
+    <circle cx="52" cy="100" r="4" fill="var(--dot)"/><circle cx="66" cy="94" r="3" fill="var(--dot)"/><circle cx="74" cy="106" r="4.5" fill="var(--dot)"/><circle cx="60" cy="72" r="2.5" fill="var(--dot)" opacity=".7"/><circle cx="62" cy="58" r="2" fill="var(--dot)" opacity=".5"/>
+  </svg>
+</header>
+<p class="lead">Diese Runde prüft genau die Themen, bei denen du in Runde 5 Punkte verloren hast. <b>Teil 1</b> sind 7 Erklär-Aufgaben: Du schreibst in ganzen Sätzen, Claude korrigiert. <b>Teil 2</b> sind 6 Kurz-Checks, die sofort ausgewertet werden. Am Ende schickst du alles per E-Mail an deine Eltern.</p>
+<div class="rule"><b>So geht's:</b>
+  <ol class="steps">
+    <li><b>Erst Teil 1, dann Teil 2.</b> Teil 2 öffnet sich erst, wenn alle Erklär-Aufgaben abgegeben sind. So helfen dir die Lösungen der Kurz-Checks nicht beim Erklären.</li>
+    <li><b>Nur ein Versuch:</b> Nach <b>Abgeben</b> oder <b>Prüfen</b> ist die Aufgabe gesperrt.</li>
+    <li>Die <b>Musterlösungen</b> zu Teil 1 siehst du erst, wenn alles fertig ist.</li>
+    <li>Mach alles auf <b>einem Gerät</b>, am besten am Computer (lange Texte tippen geht dort leichter). Die Antworten bleiben in diesem Browser gespeichert, auch wenn du die Seite schließt.</li>
+    <li>Zum Schluss: <a href="#senden">Antworten abschicken</a>.</li>
+  </ol>
+</div>
+<p class="legend"><b>Im Heft:</b> Bei den Aufgaben steht, wo du das im Heft findest: das <b>Datum</b> der Seite oder der <b>Titel</b> des Arbeitsblatts, und <b>oben, Mitte, unten</b> = Stelle auf der Seite. <span class="notheft">ausgedacht</span> = Situation, die nicht im Heft steht.</p>
+
+<div class="bar"><span class="score" id="score">Teil 1: 0 / 7 abgegeben</span><div class="meter"><i id="meter"></i></div><span class="hint" id="done">Teil 2: noch zu</span><a href="#pse">PSE ↑</a><a href="#ionen">Ionen ↑</a><a href="#senden">Abschicken ↓</a></div>
+
+<div class="box pse-box" id="pse">
+  <h2>Periodensystem zum Nachschauen</h2>
+  <p class="hint">Wie die zwei PSE-Blätter in deinem Heft: Nukleonenzahl, Ordnungszahl und der rote Punkt für den Atomradius wie im Blatt „Periodensystem der Atomsorten (teilchenbezogen)“, die Farben wie im Blatt „Periodensystem der Elemente (stoffbezogen)“. Tippe ein Element an, dann steht unten alles in Worten. Auf dem Handy kannst du die Tabelle zur Seite wischen.</p>
+  <div class="pse-wrap"><div class="pse" id="pseGrid"></div></div>
+  <p class="pse-key"><span><span class="ex"><span class="nt"><sup>12</sup><sub>6</sub></span>C</span> oben: <b>Nukleonenzahl</b>, je größer, desto schwerer das Atom · unten: <b>Ordnungszahl</b></span><span><u class="kdot"></u> roter Punkt: <b>Atomradius</b>, je größer der Punkt, desto größer das Atom</span></p>
+  <div class="pse-leg"><span><i class="c-me"></i>Metalle</span><span><i class="c-nm"></i>Nichtmetalle</span><span><i class="c-hm"></i>Halbmetalle</span><span><i class="c-eg"></i>Edelgase</span></div>
+  <p class="pse-info" id="pseInfo" aria-live="polite"></p>
+</div>
+
+<div class="box pse-box" id="ionen">
+  <h2>Ionen zum Nachschauen</h2>
+  <p class="hint">Wie die untere Tabelle im Arbeitsblatt „Atome und Ionen“ in deinem Heft: Metall-Ionen rot, Nichtmetall-Ionen grün, und die Ladung steht oben rechts am Symbol. Je größer die Kugel, desto größer das Ion. Der gestrichelte Kreis dahinter ist das Atom aus dem oberen Teil des Arbeitsblatts, im gleichen Maßstab. Tippe ein Ion an, dann steht unten sein Name.</p>
+  <div class="pse-wrap"><div class="pse ion" id="ionGrid"></div></div>
+  <div class="pse-leg"><span><u class="ball ka lg"></u>Metall-Ionen (rot)</span><span><u class="ball an lg"></u>Nichtmetall-Ionen (grün)</span><span><i class="at lg"></i>Atom zum Vergleich</span><span><i class="c-eg"></i>Edelgase bilden keine Ionen</span></div>
+  <p class="pse-info" id="ionInfo" aria-live="polite"></p>
+</div>
+
+<details class="box pt">
+  <summary>Para os pais (português)</summary>
+  <ol>
+    <li>Esta é a <b>Runde 6</b> de Química. Ela foi feita a partir dos <b>erros da Runde 5</b> (e das rodadas 3 e 4): elementos atômicos / diatômicos (O₂, N₂…), esquerda e direita na tabela periódica, átomos e íons, métodos de separação com a propriedade usada, substância pura e mistura, e os pequenos tropeços (símbolos de perigo, energia nas mudanças de estado).</li>
+    <li><b>Parte 1 (Erklären)</b>: 7 perguntas discursivas, ele escreve em frases completas. <b>Parte 2 (Kurz-Check)</b>: 6 tarefas de escolher ou escrever uma palavra, corrigidas na hora.</li>
+    <li>A Parte 2 só abre depois que ele entregar todas as perguntas da Parte 1. Assim as respostas da Parte 2 não ajudam nas explicações. As respostas-modelo da Parte 1 só aparecem no fim.</li>
+    <li><b>Uma tentativa só</b>, como na Runde 5: depois de "Abgeben" (entregar) ou "Prüfen" (conferir), a tarefa fica trancada.</li>
+    <li><b>Como as respostas chegam ao Claude:</b> no fim da página, ele toca em "Per E-Mail schicken". Abre o e-mail dele já com o assunto "Chemie Runde 6 – Antworten" e todas as respostas. Ele escolhe o <b>seu Gmail</b> como destinatário e envia. Depois é só pedir aqui: "leia as respostas da Runde 6 no meu Gmail e corrija". Se o e-mail não abrir, ele toca em "Text kopieren" e cola num e-mail ou no WhatsApp para você; aí você cola o texto na conversa com o Claude.</li>
+    <li>Junto vai também o <b>andamento dos cartões</b> (Karteikarten) <b>deste navegador</b>: quantos cartões ele já sabe, quais ainda estão fracos. Se ele estuda os cartões no celular e faz a Runde 6 no computador, essa parte vem vazia; não tem problema.</li>
+    <li>As respostas ficam salvas só no navegador dele, não em servidor nenhum, até ele enviar o e-mail.</li>
+  </ol>
+  <p class="hint">Vocabulário: Erklären = explicar · Abgeben = entregar · Prüfen = conferir · Musterlösung = resposta-modelo · Abschicken = enviar · Reinstoff = substância pura · Gemisch = mistura · zweiatomig = diatômico · atomar = atômico (átomos soltos) · Metallgitter = rede metálica · Kation / Anion = íon positivo / negativo · Eigenschaft = propriedade · Dichte = densidade · Löslichkeit = solubilidade · Siedepunkt = ponto de ebulição.</p>
+</details>
+
+<div class="teil" id="teil1"><h2>Teil 1 · Erklären</h2><p>Schreib in ganzen Sätzen und benutze die Fachwörter. Sag nicht nur, <b>was</b> passiert, sondern auch <b>warum</b>. Claude gibt einen Punkt für jeden richtigen Gedanken.</p></div>
+<div id="teil1Tasks"></div>
+
+<div class="teil" id="teil2"><h2>Teil 2 · Kurz-Check</h2><p>Wählen oder kurz schreiben. Nach <b>Prüfen</b> siehst du sofort, was richtig war.</p></div>
+<div class="gate" id="gate2">Teil 2 ist noch zu. Er öffnet sich, wenn du alle 7 Erklär-Aufgaben in Teil 1 abgegeben hast.</div>
+<div id="teil2Tasks"></div>
+
+<div class="done-box" id="allDone" hidden></div>
+
+<div class="box send" id="senden">
+  <h2>Antworten abschicken</h2>
+  <p>Schick deine Antworten per E-Mail an deine Eltern, an ihre <b>Gmail-Adresse</b>. Claude liest sie dort und korrigiert die Erklär-Aufgaben.</p>
+  <p class="hint" id="sendState"></p>
+  <div class="actions"><button class="main" id="mailBtn" type="button">Per E-Mail schicken</button><button id="shareBtn" type="button" hidden>Teilen …</button><button id="copyBtn" type="button">Text kopieren</button></div>
+  <p class="res" id="sendMsg" aria-live="polite"></p>
+  <p class="hint">Wenn sich kein E-Mail-Programm öffnet: Tippe auf <b>Text kopieren</b>, öffne Gmail, schreib eine neue E-Mail an deine Eltern mit dem Betreff <b>Chemie Runde 6 – Antworten</b> und füge den Text ein.</p>
+  <p class="cardsum" id="cardSum"></p>
+  <details><summary>Was wird geschickt?</summary><textarea id="sendText" readonly aria-label="Text der E-Mail"></textarea></details>
+</div>
+
+<p class="foot">Chemie Runde 6 · Jede Aufgabe hat nur einen Versuch. · <a href="chemie-runde6-aufgaben.pdf">Aufgaben als PDF zum Ausdrucken</a> · <a href="../">Zu den Karteikarten</a></p>
+</main>
+
+<script>
+{
+const TASKS={"t1": [{"n": 1, "title": "O₂, Ne und Fe", "src": null, "nach": "Lernzettel Baustelle 1 · Karten „Wie kommen die Elemente vor?“", "q": "<p>Warum schreibt man ein Sauerstoff-Teilchen als <b>O₂<\/b>, ein Neon-Teilchen als <b>Ne<\/b> und Eisen einfach als <b>Fe<\/b>? Erkläre es für alle drei Elemente. Sag jedes Mal, ob das Element ein <b>Metall<\/b>, ein <b>Nichtmetall<\/b> oder ein <b>Edelgas<\/b> ist und <b>wie es aufgebaut<\/b> ist.<\/p>", "fields": [{"k": "t1", "label": null, "lines": 8}], "rubric": ["Sauerstoff ist ein Nichtmetall.", "Sauerstoff ist zweiatomig: zwei O-Atome sind verbunden, deshalb O₂.", "Neon ist ein Edelgas.", "Neon ist atomar (einzelne Atome), deshalb nur Ne.", "Eisen ist ein Metall.", "Eisen bildet ein Metallgitter, deshalb nur das Symbol Fe."], "model": "Sauerstoff ist ein <b>Nichtmetall<\/b>. Er ist <b>zweiatomig<\/b>: Immer zwei Sauerstoff-Atome sind miteinander verbunden, deshalb schreibt man O₂. Neon ist ein <b>Edelgas<\/b>. Edelgase sind <b>atomar<\/b>, sie kommen als einzelne Atome vor, deshalb schreibt man nur Ne. Eisen ist ein <b>Metall<\/b>. Metallatome bilden ein <b>Metallgitter<\/b>, deshalb schreibt man nur das Symbol Fe."}, {"n": 2, "title": "Kalium trifft Brom", "src": "29.10. (quer) – Mitte, Atome und Ionen · unten, „links mit rechts“ und Ionengitter · Arbeitsblatt „Atome und Ionen“ – unten, Regeln zu Kationen und Anionen, „Merke“, Namen auf -id", "nach": "Lernzettel Baustellen 2 und 7 · Karten „Links oder rechts im PSE?“ und „Atome und Ionen“", "q": "<p>Kalium reagiert mit Brom. Erkläre in ganzen Sätzen:<\/p><ul><li>Wo stehen die beiden Elemente im PSE, und welche Regel gilt?<\/li><li>Was passiert mit den <b>Elektronen<\/b>?<\/li><li>Welche Ionen entstehen? Nenne <b>Namen und Ladung<\/b>.<\/li><li>Welches Ion ist <b>größer<\/b> als sein Atom, welches <b>kleiner<\/b>?<\/li><li>Was bildet sich am Ende?<\/li><\/ul>", "fields": [{"k": "t2", "label": null, "lines": 9}], "rubric": ["Kalium ist ein Metall (links), Brom ein Nichtmetall (rechts): links mit rechts.", "Das Kalium-Atom gibt 1 Elektron ab.", "Es entsteht das Kation K⁺ (Kalium-Ion); es ist kleiner als das Kalium-Atom.", "Das Brom-Atom nimmt 1 Elektron auf.", "Es entsteht das Anion Br⁻ (Bromid-Ion); es ist größer als das Brom-Atom.", "Die Ionen bilden ein Ionengitter."], "model": "Kalium ist ein <b>Metall<\/b> und steht <b>links<\/b> im PSE, Brom ist ein <b>Nichtmetall<\/b> und steht <b>rechts<\/b>. Es gilt: <b>links mit rechts<\/b>. Das Kalium-Atom <b>gibt 1 Elektron ab<\/b> und wird zum <b>Kation K⁺<\/b>, dem <b>Kalium-Ion<\/b>. Kationen sind <b>kleiner<\/b> als ihre Atome. Das Brom-Atom <b>nimmt 1 Elektron auf<\/b> und wird zum <b>Anion Br⁻<\/b>, dem <b>Bromid-Ion<\/b>. Anionen sind <b>größer<\/b> als ihre Atome. Die Ionen bilden zusammen ein <b>Ionengitter<\/b>."}, {"n": 3, "title": "Tropfen am Küchenfenster", "src": "22.10. – unten, „Modellvorstellung – Aggregatzustand“ mit den gelben Pfeilen „Energie“ · ganz unten, „Zusammenhalt der Teilchen“ · <span class=\"notheft\">ausgedacht<\/span> Die Situation ist ausgedacht.", "nach": "Lernzettel Baustelle 4 · Karten „Erklär-Aufgaben“", "q": "<p>Im Winter kochst du Nudeln. Am kalten Küchenfenster bilden sich kleine Wassertropfen.<\/p><p>Wie heißt dieser Übergang? Erkläre mit dem Teilchenmodell, was mit den Wasserteilchen passiert. Benutze die Wörter <b>Energie, Abstand, Beweglichkeit, Ordnung<\/b> und <b>Zusammenhalt<\/b>.<\/p>", "fields": [{"k": "t3", "label": null, "lines": 8}], "rubric": ["Der Übergang heißt kondensieren (gasförmig → flüssig, Wasserdampf wird zu Wasser).", "Energie wird abgegeben (an das kalte Fenster).", "Der Abstand der Teilchen wird kleiner.", "Die Beweglichkeit nimmt ab.", "Die Ordnung nimmt zu.", "Zusammenhalt: im Gas keiner, in der Flüssigkeit locker."], "model": "Der Übergang heißt <b>kondensieren<\/b>: Aus gasförmigem Wasserdampf wird flüssiges Wasser. Die Wasserteilchen treffen auf das kalte Fenster und <b>geben Energie ab<\/b>. Sie werden langsamer, ihre <b>Beweglichkeit<\/b> nimmt ab. Ihr <b>Abstand<\/b> wird kleiner, und die <b>Ordnung<\/b> nimmt zu. Im Gas gibt es keinen <b>Zusammenhalt<\/b>, in der Flüssigkeit ist der Zusammenhalt locker. So entstehen die Tropfen."}, {"n": 4, "title": "Kaffee kochen", "src": "03.12. „Wie trenne ich ein Stoffgemisch?“ – Kästen Extrahieren („Extrakte aus Tee“) und Filtrieren („Filterkaffee“) mit den grünen Eigenschaften · <span class=\"notheft\">ausgedacht<\/span> Die Kaffeemaschine ist ausgedacht.", "nach": "Lernzettel Baustelle 3 · Karten „Stoffe trennen“", "q": "<p>In einer Filter-Kaffeemaschine läuft heißes Wasser über das Kaffeepulver im Filter. Unten kommt der fertige Kaffee heraus, das Pulver bleibt im Filter.<\/p><p>Dabei passieren <b>zwei Trennverfahren<\/b> aus dem Heft. Nenne beide. Erkläre bei jedem, <b>welche Eigenschaft<\/b> genutzt wird und <b>warum<\/b> es funktioniert.<\/p>", "fields": [{"k": "t4a", "label": "Verfahren 1", "lines": 5}, {"k": "t4b", "label": "Verfahren 2", "lines": 5}], "rubric": ["Verfahren: Extrahieren.", "Eigenschaft: Löslichkeit.", "Warum: Stoffe aus dem Pulver (Geschmack, Farbe) lösen sich im heißen Wasser.", "Verfahren: Filtrieren.", "Eigenschaft: Stoffgröße.", "Warum: Die Pulverkörner sind zu groß und bleiben im Filter; die Flüssigkeit läuft durch."], "model": "<b>Extrahieren<\/b>: Die Eigenschaft ist die <b>Löslichkeit<\/b>. Geschmacks- und Farbstoffe aus dem Kaffeepulver lösen sich im heißen Wasser und werden so aus dem Pulver herausgeholt (wie die Extrakte aus Tee). <b>Filtrieren<\/b>: Die Eigenschaft ist die <b>Stoffgröße<\/b>. Die Körner des Pulvers sind zu groß für die Löcher im Filter und bleiben hängen. Die Flüssigkeit mit den gelösten Stoffen läuft durch, das ist der Kaffee."}, {"n": 5, "title": "Ist Schwarz ein Reinstoff?", "src": "03.12. – unten, „Prinzip der Chromatographie“ (bewegliche Phase, unbewegliche Phase, Gemisch) · Kasten Chromatografie („Farbe aus Filzstift“) · 19.11. – oben, Kasten „Reinstoff“ · <span class=\"notheft\">ausgedacht<\/span> Lena ist ausgedacht.", "nach": "Lernzettel Baustelle 3 · Karten „Stoffe trennen“", "q": "<p>Lena sagt: „Die schwarze Farbe in meinem Filzstift ist ein <b>Reinstoff<\/b>. Sie ist ja nur schwarz.“<\/p><p>Wie kannst du mit einer <b>Chromatografie<\/b> prüfen, ob sie recht hat? Beschreibe den Versuch. Sag dabei, was die <b>bewegliche Phase<\/b>, die <b>unbewegliche Phase<\/b> und das <b>Gemisch<\/b> ist. Erkläre, warum sich die Farben trennen, und was am Ende herauskommt.<\/p>", "fields": [{"k": "t5", "label": null, "lines": 9}], "rubric": ["Versuch: Punkt mit dem Filzstift auf Filterpapier, das Papier unten ins Wasser stellen.", "Bewegliche Phase: das Wasser (es steigt im Papier nach oben).", "Unbewegliche Phase: das Filterpapier.", "Gemisch: die Farbe aus dem Filzstift.", "Die Reinstoffe (Farbstoffe) wandern verschieden schnell; Eigenschaft Teilchengröße.", "Ergebnis: Erscheinen mehrere Farben, ist Schwarz ein Gemisch; Lena hat nicht recht."], "model": "Ich mache mit dem schwarzen Filzstift einen Punkt auf einen Streifen <b>Filterpapier<\/b> und stelle den Streifen unten ins <b>Wasser<\/b>. Das Wasser ist die <b>bewegliche Phase<\/b>: Es steigt im Papier nach oben und nimmt die Farbe mit. Das Filterpapier ist die <b>unbewegliche Phase<\/b>. Die Farbe aus dem Filzstift ist das <b>Gemisch<\/b>. Die <b>Reinstoffe<\/b> darin wandern <b>verschieden schnell<\/b>, genutzt wird die <b>Teilchengröße<\/b>. Deshalb sieht man am Ende mehrere Farbstreifen. Dann ist Schwarz ein <b>Gemisch<\/b>, und Lena hat nicht recht."}, {"n": 6, "title": "Ole und das Radler", "src": "19.11. – oben, Kästen „Reinstoff“ und „Gemisch“ · Mitte, „Homogenes Gemisch“ und „Heterogenes Gemisch“ · Arbeitsblatt „Homogene Gemische“ (Radler) · 22.10. – Mitte, Tabelle mit Ethanol · <span class=\"notheft\">ausgedacht<\/span> Ole ist ausgedacht.", "nach": "Lernzettel Baustelle 5 · Karten „Reinstoff und Gemisch“", "q": "<p>Ole sagt: „Radler ist ein <b>Reinstoff<\/b>, weil man nur eine einzige Flüssigkeit sieht.“<\/p>", "fields": [{"k": "t6a", "label": "a) Hat Ole recht? Erkläre, was ein Reinstoff und was ein Gemisch ist. Sag auch, ob Radler homogen oder heterogen ist, und warum.", "lines": 7}, {"k": "t6b", "label": "b) Ist Ethanol ein Reinstoff oder ein Gemisch? Begründe.", "lines": 3}], "rubric": ["Ole hat nicht recht: Radler ist ein Gemisch (aus Bier und Limonade).", "Reinstoff: ein einziger Stoff mit gleichbleibenden Eigenschaften.", "Gemisch: aus mehreren Reinstoffen zusammengesetzt.", "Radler ist homogen: Man kann die Bestandteile nicht unterscheiden.", "Ethanol ist ein Reinstoff.", "Begründung: nur ein Stoff, alle Teilchen gleich (C₂H₅OH, wie Wasser und CO₂ in der Heft-Tabelle)."], "model": "a) Ole hat <b>nicht recht<\/b>. Ein <b>Reinstoff<\/b> besteht aus einem einzigen Stoff und hat gleichbleibende Eigenschaften. Ein <b>Gemisch<\/b> ist aus mehreren Reinstoffen zusammengesetzt. Radler ist ein Gemisch aus Bier und Limonade. Es ist <b>homogen<\/b>: Man kann die Bestandteile nicht mehr unterscheiden, deshalb sieht man nur eine Flüssigkeit. b) Ethanol ist ein <b>Reinstoff<\/b>. Es besteht aus nur einem Stoff, alle Teilchen sind gleich (C₂H₅OH), so wie bei Wasser und Kohlenstoffdioxid in der Tabelle im Heft."}, {"n": 7, "title": "Fehler-Detektiv", "src": "01.10. – oben, Foto der Gefahrensymbole · 22.10. – unten, gelbe Pfeile „Energie“ · 03.12. – Kasten Zentrifugieren („Fett aus Milch“) · Arbeitsblatt „Atome und Ionen“ – oben, Atomgröße in der Periode", "nach": "Lernzettel Baustellen 3, 6 und 7 · Karten „Kleine Stolpersteine“", "q": "<p>In jedem Satz steckt <b>ein Fehler<\/b>. Schreib den Satz richtig. Erkläre dann in einem zweiten Satz, <b>warum<\/b> es so ist.<\/p>", "fields": [{"k": "t7a", "label": "a) „Das Symbol mit der Flamme über einem Kreis bedeutet ‚entzündlich‘.“", "img": "brandfoerdernd", "lines": 3}, {"k": "t7b", "label": "b) „Wenn Wasser erstarrt, muss man Energie zuführen.“", "lines": 3}, {"k": "t7c", "label": "c) „Beim Zentrifugieren trennt man das Fett aus der Milch nach der Löslichkeit.“", "lines": 3}, {"k": "t7d", "label": "d) „Ein Sauerstoff-Atom ist größer als ein Stickstoff-Atom, weil Sauerstoff weiter rechts steht.“", "lines": 3}], "rubric": ["a) richtig: Das Symbol bedeutet „brandfördernd“.", "a) warum: Flamme über Kreis = brandfördernd; nur die Flamme (ohne Kreis) = entzündlich.", "b) richtig: Beim Erstarren wird Energie abgegeben.", "b) warum: Die Teilchen werden langsamer und ordnen sich, der Zusammenhalt wird stark (Gegenteil von schmelzen).", "c) richtig: Man trennt nach der Dichte.", "c) warum: Fett ist leichter (hat eine kleinere Dichte) als der Rest der Milch.", "d) richtig: Das Sauerstoff-Atom ist kleiner als das Stickstoff-Atom.", "d) warum: In einer Periode werden die Atome von links nach rechts kleiner."], "model": "a) Das Symbol bedeutet <b>brandfördernd<\/b>. Die Flamme über einem Kreis heißt brandfördernd, nur die Flamme ohne Kreis heißt entzündlich. b) Beim Erstarren wird <b>Energie abgegeben<\/b>. Die Teilchen werden langsamer, rücken zusammen und ordnen sich; es ist das Gegenteil vom Schmelzen. c) Beim Zentrifugieren trennt man nach der <b>Dichte<\/b>. Das Fett ist leichter als der Rest der Milch. d) Das Sauerstoff-Atom ist <b>kleiner<\/b> als das Stickstoff-Atom. In einer Periode werden die Atome von links nach rechts kleiner."}], "t2": [{"n": 8, "title": "Wie kommen die Elemente vor?", "src": null, "nach": "Lernzettel Baustelle 1 · Karten „Wie kommen die Elemente vor?“", "parts": [{"kind": "rows", "sub": "a) Wie ist das Element aufgebaut?", "opts": ["Metallgitter", "atomar", "zweiatomig", "mehratomig"], "items": [["Chlor", "zweiatomig"], ["Helium", "atomar"], ["Kalium", "Metallgitter"], ["Phosphor", "mehratomig"], ["Wasserstoff", "zweiatomig"], ["Xenon", "atomar"], ["Aluminium", "Metallgitter"], ["Fluor", "zweiatomig"]]}, {"kind": "formula", "sub": "b) Wie schreibt man ein Teilchen des Elements?", "hint": "Tippe die kleine Zahl einfach als normale Zahl, zum Beispiel H2 für H₂.", "items": [["Stickstoff", ["N2"], "N₂"], ["Iod", ["I2", "J2"], "I₂"], ["Argon", ["Ar"], "Ar"], ["Brom", ["Br2"], "Br₂"], ["Sauerstoff", ["O2"], "O₂"]]}]}, {"n": 9, "title": "Links oder rechts?", "src": "29.10. (quer) – unten, die roten Sätze „PSE: links mit links“, „rechts mit rechts“, „links mit rechts“ · Periodensystem oben auf dieser Seite", "nach": "Lernzettel Baustelle 2 · Karten „Links oder rechts im PSE?“", "parts": [{"kind": "rows", "sub": "a) Metall oder Nichtmetall? Wo steht es im PSE?", "opts": ["Metall – links im PSE", "Nichtmetall – rechts im PSE"], "items": [["Kalium", "Metall – links im PSE"], ["Brom", "Nichtmetall – rechts im PSE"], ["Zink", "Metall – links im PSE"], ["Stickstoff", "Nichtmetall – rechts im PSE"]]}, {"kind": "grid", "sub": "b) Welche Regel gilt, und was entsteht?", "cols": [{"h": "Regel im PSE", "opts": ["links mit links", "rechts mit rechts", "links mit rechts"]}, {"h": "Was entsteht?", "opts": ["Ionengitter", "Metallgitter", "Molekül"]}], "items": [["Lithium und Fluor", ["links mit rechts", "Ionengitter"]], ["Stickstoff und Sauerstoff", ["rechts mit rechts", "Molekül"]], ["Aluminium und Magnesium", ["links mit links", "Metallgitter"]], ["Calcium und Brom", ["links mit rechts", "Ionengitter"]], ["Kohlenstoff und Chlor", ["rechts mit rechts", "Molekül"]], ["Zinn und Kupfer", ["links mit links", "Metallgitter"]]]}]}, {"n": 10, "title": "Atome und Ionen", "src": "Arbeitsblatt „Atome und Ionen“ – oben, Regeln zur Atomgröße in Gruppe und Periode · unten, Regeln zu Kationen und Anionen, „Merke“, Namen der Anionen auf -id · Periodensystem und Ionen-Tabelle oben auf dieser Seite", "nach": "Lernzettel Baustelle 7 · Karten „Atome und Ionen“", "parts": [{"kind": "rows", "sub": "a) Wer ist größer?", "opts": null, "items": [["Stickstoff-Atom oder Sauerstoff-Atom?", "Stickstoff-Atom", ["Sauerstoff-Atom", "Stickstoff-Atom"]], ["Natrium-Atom oder Kalium-Atom?", "Kalium-Atom", ["Kalium-Atom", "Natrium-Atom"]], ["Fluor-Atom oder Chlor-Atom?", "Chlor-Atom", ["Chlor-Atom", "Fluor-Atom"]], ["Lithium-Atom oder Fluor-Atom?", "Lithium-Atom", ["Fluor-Atom", "Lithium-Atom"]], ["Chlor-Atom oder Chlorid-Ion (Cl⁻)?", "Chlorid-Ion", ["Chlor-Atom", "Chlorid-Ion"]], ["Calcium-Atom oder Calcium-Ion (Ca²⁺)?", "Calcium-Atom", ["Calcium-Atom", "Calcium-Ion"]]]}, {"kind": "grid", "sub": "b) Ionen-Steckbriefe: Den Namen schreibst du selbst.", "cols": [{"h": "Kation oder Anion?", "opts": ["Anion", "Kation"]}, {"h": "Was ist passiert?", "opts": ["1 Elektron abgegeben", "2 Elektronen abgegeben", "3 Elektronen abgegeben", "1 Elektron aufgenommen", "2 Elektronen aufgenommen", "3 Elektronen aufgenommen"]}, {"h": "Name", "txt": true}], "big": true, "items": [["K<sup>+<\/sup>", ["Kation", "1 Elektron abgegeben", {"acc": ["Kalium-Ion", "Kalium"], "show": "Kalium-Ion"}]], ["Al<sup>3+<\/sup>", ["Kation", "3 Elektronen abgegeben", {"acc": ["Aluminium-Ion", "Aluminium"], "show": "Aluminium-Ion"}]], ["S<sup>2−<\/sup>", ["Anion", "2 Elektronen aufgenommen", {"acc": ["Sulfid-Ion", "Sulfid"], "show": "Sulfid-Ion"}]], ["I<sup>−<\/sup>", ["Anion", "1 Elektron aufgenommen", {"acc": ["Iodid-Ion", "Iodid", "Jodid-Ion", "Jodid"], "show": "Iodid-Ion"}]]]}]}, {"n": 11, "title": "Verfahren und Eigenschaft", "src": "03.12. „Wie trenne ich ein Stoffgemisch?“ – die zehn Kästen: Verfahren (rot), Beispiel (blau), Eigenschaft (grün) · unten, „Prinzip der Chromatographie“", "nach": "Lernzettel Baustelle 3 · Karten „Stoffe trennen“", "parts": [{"kind": "grid", "sub": "a) Das Beispiel steht im Heft. Welches Verfahren ist es, und welche Eigenschaft nutzt es?", "cols": [{"h": "Verfahren", "opts": ["Abscheiden", "Chromatografie", "Dekantieren", "Destillieren", "Eindampfen", "Extrahieren", "Filtrieren", "Magnetscheiden", "Sieben", "Zentrifugieren"]}, {"h": "Eigenschaft", "opts": ["Dichte", "Löslichkeit", "Magnetisierbarkeit", "Siedepunkt", "Stoffgröße", "Teilchengröße"]}], "items": [["Fett aus Milch", ["Zentrifugieren", "Dichte"]], ["Sand und Steine", ["Sieben", "Stoffgröße"]], ["Salz und Wasser", ["Eindampfen", "Siedepunkt"]], ["Farbe aus Filzstift", ["Chromatografie", "Teilchengröße"]], ["Öl und Wasser", ["Abscheiden", "Löslichkeit"]], ["Müllrecycling", ["Magnetscheiden", "Magnetisierbarkeit"]], ["Wasser von altem Quark", ["Dekantieren", "Dichte"]], ["Filterkaffee", ["Filtrieren", "Stoffgröße"]], ["„Schnapsbrennen“", ["Destillieren", "Siedepunkt"]], ["Extrakte aus Tee", ["Extrahieren", "Löslichkeit"]]]}, {"kind": "svg", "svg": "<svg class=\"chroma\" viewBox=\"0 0 420 270\" role=\"img\" aria-label=\"Ein Becherglas mit Wasser. Oben liegt ein Stab, an dem ein Papierstreifen hängt. Das untere Ende des Streifens steht im Wasser. Kurz über dem Wasser ist ein schwarzer Punkt auf dem Streifen, darüber farbige Streifen. Buchstabe A zeigt auf den Papierstreifen, B auf das Wasser, C auf den schwarzen Punkt.\"><g font-family=\"Atkinson Hyperlegible, Arial, sans-serif\">\n<rect x=\"100\" y=\"30\" width=\"170\" height=\"10\" rx=\"5\" fill=\"#8a6a3a\"/>\n<path d=\"M110 60V238Q110 250 122 250H248Q260 250 260 238V60\" fill=\"none\" stroke=\"var(--glass)\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n<path d=\"M112 196H258V238Q258 248 248 248H122Q112 248 112 238Z\" fill=\"var(--water)\"/>\n<rect x=\"166\" y=\"40\" width=\"38\" height=\"190\" fill=\"#ffffff\" stroke=\"#8b93a8\" stroke-width=\"1.5\"/>\n<rect x=\"168\" y=\"96\" width=\"34\" height=\"9\" rx=\"4\" fill=\"#f2c230\" opacity=\".9\"/>\n<rect x=\"168\" y=\"122\" width=\"34\" height=\"9\" rx=\"4\" fill=\"#e5484d\" opacity=\".85\"/>\n<rect x=\"168\" y=\"148\" width=\"34\" height=\"9\" rx=\"4\" fill=\"#3b5bdb\" opacity=\".85\"/>\n<circle cx=\"185\" cy=\"182\" r=\"7\" fill=\"#1a1a1a\"/>\n<line x1=\"236\" y1=\"80\" x2=\"206\" y2=\"80\" stroke=\"var(--ink)\" stroke-width=\"2\"/>\n<circle cx=\"250\" cy=\"80\" r=\"14\" fill=\"var(--blue)\"/><text x=\"250\" y=\"86\" fill=\"var(--paper)\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">A<\/text>\n<line x1=\"300\" y1=\"222\" x2=\"240\" y2=\"222\" stroke=\"var(--ink)\" stroke-width=\"2\"/>\n<circle cx=\"314\" cy=\"222\" r=\"14\" fill=\"var(--blue)\"/><text x=\"314\" y=\"228\" fill=\"var(--paper)\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">B<\/text>\n<line x1=\"130\" y1=\"182\" x2=\"176\" y2=\"182\" stroke=\"var(--ink)\" stroke-width=\"2\"/>\n<circle cx=\"116\" cy=\"182\" r=\"14\" fill=\"var(--blue)\"/><text x=\"116\" y=\"188\" fill=\"var(--paper)\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\">C<\/text>\n<\/g><\/svg>"}, {"kind": "rows", "sub": "b) Chromatografie: Was ist A, B und C?", "opts": ["bewegliche Phase", "Gemisch", "unbewegliche Phase"], "items": [["A – der Papierstreifen", "unbewegliche Phase"], ["B – das Wasser", "bewegliche Phase"], ["C – der schwarze Punkt vom Filzstift", "Gemisch"]]}]}, {"n": 12, "title": "Reinstoff oder Gemisch?", "src": "19.11. „Wie teilen sich Stoffe in der Chemie auf?“ – oben, „Reinstoff“ und „Gemisch“ · Mitte, „Homogenes / Heterogenes Gemisch“ · unten, Tabelle „Arten von Stoffgemischen“ · Arbeitsblätter „Homogene / Heterogene Gemische“ · 22.10. – Tabelle", "nach": "Lernzettel Baustelle 5 · Karten „Reinstoff und Gemisch“", "parts": [{"kind": "rows", "sub": "a) Reinstoff, homogenes Gemisch oder heterogenes Gemisch?", "opts": ["Reinstoff", "homogenes Gemisch", "heterogenes Gemisch"], "items": [["Messing", "homogenes Gemisch"], ["Kohlenstoffdioxid", "Reinstoff"], ["Müsli", "heterogenes Gemisch"], ["Mineralwasser", "homogenes Gemisch"], ["destilliertes Wasser", "Reinstoff"], ["Nebel (Deo)", "heterogenes Gemisch"], ["Luft", "homogenes Gemisch"], ["Make-up-Entferner (Emulsion)", "heterogenes Gemisch"], ["Eisen", "Reinstoff"], ["Rauch über dem Lagerfeuer", "heterogenes Gemisch"]]}, {"kind": "rows", "sub": "b) Was ist in diesem Gemisch worin verteilt?", "opts": ["Feststoff in Feststoff", "Feststoff in Flüssigkeit", "Feststoff in Gas", "Flüssigkeit in Feststoff", "Flüssigkeit in Flüssigkeit", "Flüssigkeit in Gas", "Gas in Feststoff", "Gas in Flüssigkeit", "Gas in Gas"], "hint": "Lies in der Heft-Tabelle: Zeile „Gas in …“ + Spalte „Flüssigkeit“ = Gas in Flüssigkeit.", "items": [["Mineralwasser", "Gas in Flüssigkeit"], ["Nudelwasser", "Feststoff in Flüssigkeit"], ["Messing", "Feststoff in Feststoff"], ["Nebel (Deo)", "Flüssigkeit in Gas"]]}]}, {"n": 13, "title": "Kleine Stolpersteine", "src": "01.10. – oben, Foto der Gefahrensymbole · 15.10. – oben, Kasten Geschmack · 22.10. – unten, gelbe Pfeile „Energie“ · 29.10. (quer) – unten, Metallgitter, Molekül, Ionengitter", "nach": "Lernzettel Baustelle 6 · Karten „Kleine Stolpersteine“", "parts": [{"kind": "ghs", "sub": "a) Was bedeutet das Symbol?", "opts": ["Achtung", "Brandfördernd", "Entzündlich", "Explosionsgefahr", "Gase unter Druck", "Giftig (toxisch)", "Korrosiv und ätzend", "Schädlich für innere Organe", "Umweltgefährdend"], "items": [["entzuendlich", "Entzündlich"], ["gase", "Gase unter Druck"], ["brandfoerdernd", "Brandfördernd"], ["organe", "Schädlich für innere Organe"]]}, {"kind": "rows", "sub": "b) Wähle die richtige Antwort.", "opts": null, "items": [["Die fünf Geschmäcker im Heft: süß, sauer, salzig, bitter und …", "umami", ["fruchtig", "scharf", "umami"]], ["Beim Kondensieren wird Energie …", "abgegeben", ["abgegeben", "zugeführt"]], ["Beim Schmelzen wird Energie …", "zugeführt", ["abgegeben", "zugeführt"]], ["Ein Molekül besteht aus …", "Nichtmetallatomen", ["Ionen", "Metallatomen", "Nichtmetallatomen"]]]}, {"kind": "rows", "sub": "c) Richtig oder falsch?", "opts": ["richtig", "falsch"], "items": [["Im Metallgitter wirken ungerichtete Anziehungskräfte.", "richtig"], ["Kohlenstoffdioxid (CO₂) besteht aus Molekülen.", "richtig"], ["Eisen besteht aus Molekülen.", "falsch"]]}]}]};
+const HASH='18b8358784b7a';
+const KEY='chemieRunde6.v1', K_OK='chemieKarten.ok', K_SRS='chemieKarten.srs';
+const T1=TASKS.t1, T2=TASKS.t2;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>String(h).replace(/<sup>(.*?)<\/sup>/g,'$1').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const norm=s=>(s||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+const fnorm=s=>String(s||'').replace(/[₀-₉]/g,c=>String(c.charCodeAt(0)-0x2080)).replace(/[^A-Za-z0-9]/g,'').toLowerCase();
+const cyrb53=(str,seed)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(16);};
+const hashPw=s=>cyrb53('chemie-karten|'+String(s).toLowerCase().replace(/\s+/g,''),7);
+const LSget=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const now=()=>Date.now();
+
+/* ---------- state ---------- */
+const blank=()=>({v:{},checked:{},score:{},wrong:{},sub:{},ct:{},t0:0,sent:[]});
+let S=Object.assign(blank(),LSget(KEY,{}));
+const save=()=>{S.t=now();LSset(KEY,S);updateSend();};
+
+/* ---------- Periodensystem ---------- */
+const EL='H Wasserstoff,He Helium,Li Lithium,Be Beryllium,B Bor,C Kohlenstoff,N Stickstoff,O Sauerstoff,F Fluor,Ne Neon,Na Natrium,Mg Magnesium,Al Aluminium,Si Silicium,P Phosphor,S Schwefel,Cl Chlor,Ar Argon,K Kalium,Ca Calcium,Sc Scandium,Ti Titan,V Vanadium,Cr Chrom,Mn Mangan,Fe Eisen,Co Cobalt,Ni Nickel,Cu Kupfer,Zn Zink,Ga Gallium,Ge Germanium,As Arsen,Se Selen,Br Brom,Kr Krypton,Rb Rubidium,Sr Strontium,Y Yttrium,Zr Zirkonium,Nb Niob,Mo Molybdän,Tc Technetium,Ru Ruthenium,Rh Rhodium,Pd Palladium,Ag Silber,Cd Cadmium,In Indium,Sn Zinn,Sb Antimon,Te Tellur,I Iod,Xe Xenon,Cs Caesium,Ba Barium,La Lanthan,Ce Cer,Pr Praseodym,Nd Neodym,Pm Promethium,Sm Samarium,Eu Europium,Gd Gadolinium,Tb Terbium,Dy Dysprosium,Ho Holmium,Er Erbium,Tm Thulium,Yb Ytterbium,Lu Lutetium,Hf Hafnium,Ta Tantal,W Wolfram,Re Rhenium,Os Osmium,Ir Iridium,Pt Platin,Au Gold,Hg Quecksilber,Tl Thallium,Pb Blei,Bi Bismut,Po Polonium,At Astat,Rn Radon,Fr Francium,Ra Radium,Ac Actinium,Th Thorium,Pa Protactinium,U Uran,Np Neptunium,Pu Plutonium,Am Americium,Cm Curium,Bk Berkelium,Cf Californium,Es Einsteinium,Fm Fermium,Md Mendelevium,No Nobelium,Lr Lawrencium,Rf Rutherfordium,Db Dubnium,Sg Seaborgium,Bh Bohrium,Hs Hassium,Mt Meitnerium,Ds Darmstadtium,Rg Roentgenium,Cn Copernicium,Nh Nihonium,Fl Flerovium,Mc Moscovium,Lv Livermorium,Ts Tenness,Og Oganesson'.split(',').map((s,i)=>{const [sy,...n]=s.split(' ');return {z:i+1,sy,n:n.join(' ')};});
+const NZ=[1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40,39,40,45,48,51,52,55,56,59,58,63,64,69,74,75,80,79,84,85,88,89,90,93,98,98,102,103,106,107,114,115,120,121,130,127,132,133,138,139,140,141,142,147,152,153,158,159,164,165,166,169,174,175,180,181,184,187,192,193,195,197,202,205,208,209,209,210,222,223,226,227,232,231,238,237,244,243,247,247,251,252,257,258,259,262,267,268,271,272,270,276,282,280,285,287,285,291,293,292,293];
+const RD=[3.6,2.5,22.8,16.2,12.8,10.2,9.3,8.5,6.7,6.8,28.6,23.6,19.3,16.9,15.1,15.2,15.1,10.3,35.2,28.5,25.3,21.8,21.0,21.9,22.0,21.9,21.1,21.1,21.1,21.1,19.6,19.3,17.6,17.6,17.5,16.7,37.6,31.8,28.5,24.3,22.7,22.7,21.0,20.0,21.0,21.8,25.2,24.3,24.2,22.6,22.6,21.7,21.8,21.7,41.8,34.2,31.1,29.3,29.4,29.3,29.3,29.4,29.3,28.4,27.7,27.7,27.6,27.7,27.7,27.6,27.6,24.2,22.6,20.9,20.9,20.0,20.9,20.9,20.9,23.4,30.0,28.3,25.0,30.0,22.6,22.6,45.4,34.5,31.0,28.4,28.4,27.6,27.6,27.6,27.6,27.4,26.7,29.4,32.3,31.4,31.4,31.4,27.6,24.2,22.5,20.8,20.9,20.8,20.9,20.7,20.9,20.8,21.1,21.1,21.1,21.1,21.1,21.1];
+const NM=new Set([1,6,7,8,9,15,16,17,34,35,53,85]),HM=new Set([5,14,32,33,51,52,84]),EG=new Set([2,10,18,36,54,86,118]);
+const cat=z=>NM.has(z)?'nm':HM.has(z)?'hm':EG.has(z)?'eg':'me';
+const CATN={nm:'Nichtmetall',me:'Metall',hm:'Halbmetall',eg:'Edelgas'};
+const pos=z=>{if(z===1)return[1,1];if(z===2)return[1,18];if(z<=10)return[2,z<=4?z-2:z+8];if(z<=18)return[3,z<=12?z-10:z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z<=70)return[10,z-53];if(z===71)return[6,3];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=102)return[11,z-85];if(z===103)return[7,3];return[7,z-100];};
+{
+  const R=['I','II','III','IV','V','VI','VII','VIII'];
+  let h='<div class="gh" style="grid-row:1;grid-column:1"></div>';
+  h+=`<div class="gh" style="grid-row:1;grid-column:2">I</div><div class="gh" style="grid-row:1;grid-column:3">II</div><div class="gh" style="grid-row:1;grid-column:4/14;font-weight:400">Nebengruppen</div>`;
+  for(let g=3;g<=8;g++)h+=`<div class="gh" style="grid-row:1;grid-column:${g+11}">${R[g-1]}</div>`;
+  for(let p=1;p<=7;p++)h+=`<div class="pl" style="grid-row:${p+1};grid-column:1">${p}</div>`;
+  h+='<div class="gap" style="grid-row:9;grid-column:1/20"></div>';
+  h+='<div class="fl" style="grid-row:10;grid-column:1/5">Lanthanoide</div><div class="fl" style="grid-row:11;grid-column:1/5">Actinoide</div>';
+  h+=EL.map(e=>{const [r,c]=pos(e.z);const row=r<=7?r+1:r;return `<button type="button" class="el c-${cat(e.z)}" data-z="${e.z}" style="grid-row:${row};grid-column:${c+1}" aria-label="${esc(e.n)}, ${e.sy}, Ordnungszahl ${e.z}, Nukleonenzahl ${NZ[e.z-1]}, ${CATN[cat(e.z)]}"><span class="r1"><u class="dot" style="width:${RD[e.z-1]}%"></u></span><span class="no"><span class="nt"><sup>${NZ[e.z-1]}</sup><sub>${e.z}</sub></span><b>${esc(e.sy)}</b></span><span class="nm" lang="de">${esc(e.n)}</span></button>`;}).join('');
+  $('pseGrid').innerHTML=h;
+  $('pseGrid').addEventListener('click',ev=>{const b=ev.target.closest('.el');if(!b)return;const e=EL[+b.dataset.z-1];document.querySelectorAll('.pse .el.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('pseInfo').textContent=`${e.sy} = ${e.n} · Ordnungszahl ${e.z} · Nukleonenzahl ${NZ[e.z-1]} · ${CATN[cat(e.z)]}`;});
+}
+const ION=[[1, 17, 1, "Hydrid-Ion", [["H", "-", 61.8]], 6.9], [2, 1, 3, "Lithium-Ion", [["Li", "+", 22.9]], 44.0], [2, 2, 4, "Beryllium-Ion", [["Be", "2+", 13.7]], 31.3], [2, 15, 7, "Nitrid-Ion", [["N", "3-", 41.2]], 18.0], [2, 16, 8, "Oxid-Ion", [["O", "2-", 41.2]], 16.4], [2, 17, 9, "Fluorid-Ion", [["F", "-", 40.0]], 12.9], [3, 1, 11, "Natrium-Ion", [["Na", "+", 30.9]], 55.2], [3, 2, 12, "Magnesium-Ion", [["Mg", "2+", 21.7]], 45.6], [3, 13, 13, "Aluminium-Ion", [["Al", "3+", 16.0]], 37.3], [3, 14, 14, "Silicium-Ion", [["Si", "4+", 12.6]], 32.6], [3, 15, 15, "Phosphid-Ion", [["P", "3-", 54.9]], 29.2], [3, 16, 16, "Sulfid-Ion", [["S", "2-", 52.6]], 29.3], [3, 17, 17, "Chlorid-Ion", [["Cl", "-", 52.6]], 29.2], [4, 1, 19, "Kalium-Ion", [["K", "+", 41.2]], 68.0], [4, 2, 20, "Calcium-Ion", [["Ca", "2+", 29.7]], 55.0], [4, 3, 21, "Scandium-Ion", [["Sc", "3+", 21.7]], 48.8], [4, 4, 22, "Titan-Ion", [["Ti", "4+", 18.3]], 42.1], [4, 5, 23, "Vanadium-Ion", [["V", "5+", 16.0]], 40.5], [4, 6, 24, "Chrom-Ion", [["Cr", "6+", 8.0], ["Cr", "3+", 18.3]], 42.3], [4, 7, 25, "Mangan-Ion", [["Mn", "7+", 6.9], ["Mn", "2+", 24.0]], 42.5], [4, 8, 26, "Eisen-Ion", [["Fe", "3+", 19.4], ["Fe", "2+", 22.9]], 42.3], [4, 9, 27, "Cobalt-Ion", [["Co", "3+", 18.3], ["Co", "2+", 21.7]], 40.7], [4, 10, 28, "Nickel-Ion", [["Ni", "2+", 20.6], ["Ni", "3+", 18.3]], 40.7], [4, 11, 29, "Kupfer-Ion", [["Cu", "2+", 17.2], ["Cu", "+", 13.7]], 40.7], [4, 12, 30, "Zink-Ion", [["Zn", "2+", 21.7]], 40.7], [4, 13, 31, "Gallium-Ion", [["Ga", "3+", 18.3]], 37.8], [4, 14, 32, "Germanium-Ion", [["Ge", "4+", 16.0]], 37.3], [4, 15, 33, "Arsenid-Ion", [["As", "3-", 58.3]], 34.0], [4, 16, 34, "Selenid-Ion", [["Se", "2-", 57.2]], 34.0], [4, 17, 35, "Bromid-Ion", [["Br", "-", 57.2]], 33.8], [5, 1, 37, "Rubidium-Ion", [["Rb", "+", 44.6]], 72.6], [5, 2, 38, "Strontium-Ion", [["Sr", "2+", 35.5]], 61.4], [5, 3, 39, "Yttrium-Ion", [["Y", "3+", 26.3]], 55.0], [5, 4, 40, "Zirkonium-Ion", [["Zr", "4+", 21.7]], 46.9], [5, 5, 41, "Niob-Ion", [["Nb", "5+", 19.4]], 43.8], [5, 6, 42, "Molybdän-Ion", [["Mo", "6+", 18.3]], 43.8], [5, 7, 43, "Technetium-Ion", [["Tc", "7+", 17.2]], 40.5], [5, 8, 44, "Ruthenium-Ion", [["Ru", "3+", 20.6]], 38.6], [5, 9, 45, "Rhodium-Ion", [["Rh", "3+", 20.6]], 40.5], [5, 10, 46, "Palladium-Ion", [["Pd", "2+", 25.2]], 42.1], [5, 11, 47, "Silber-Ion", [["Ag", "+", 19.4]], 48.6], [5, 12, 48, "Cadmium-Ion", [["Cd", "2+", 28.6]], 46.9], [5, 13, 49, "Indium-Ion", [["In", "3+", 24.0]], 46.7], [5, 14, 50, "Zinn-Ion", [["Sn", "4+", 21.7]], 43.6], [5, 15, 51, "Antimon-Ion", [["Sb", "5+", 18.3]], 43.6], [5, 16, 52, "Tellurid-Ion", [["Te", "2-", 65.2]], 41.9], [5, 17, 53, "Iodid-Ion", [["I", "-", 65.2]], 42.1], [6, 1, 55, "Caesium-Ion", [["Cs", "+", 49.2]], 80.7], [6, 2, 56, "Barium-Ion", [["Ba", "2+", 40.0]], 66.0], [6, 3, 71, "Lutetium-Ion", [["Lu", "3+", 30.9]], 53.3], [6, 4, 72, "Hafnium-Ion", [["Hf", "4+", 22.9]], 46.7], [6, 5, 73, "Tantal-Ion", [["Ta", "5+", 19.4]], 43.6], [6, 6, 74, "Wolfram-Ion", [["W", "6+", 18.3]], 40.3], [6, 7, 75, "Rhenium-Ion", [["Re", "7+", 14.9]], 40.3], [6, 8, 76, "Osmium-Ion", [["Os", "4+", 18.3], ["Os", "8+", 11.4]], 38.6], [6, 9, 77, "Iridium-Ion", [["Ir", "3+", 20.6]], 40.3], [6, 10, 78, "Platin-Ion", [["Pt", "2+", 18.3], ["Pt", "4+", 19.4]], 40.3], [6, 11, 79, "Gold-Ion", [["Au", "+", 17.2]], 40.3], [6, 12, 80, "Quecksilber-Ion", [["Hg", "2+", 28.6], ["Hg", "+", 35.5]], 45.2], [6, 13, 81, "Thallium-Ion", [["Tl", "3+", 26.3]], 57.9], [6, 14, 82, "Blei-Ion", [["Pb", "2+", 35.5], ["Pb", "4+", 24.0]], 54.6], [6, 15, 83, "Bismut-Ion", [["Bi", "5+", 22.9]], 48.3]];
+{
+  const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻'};
+  const usup=c=>[...c].map(x=>SUP[x]).join('');
+  const hch=c=>c.replace('-','−');
+  const chw=c=>{const n=c.length>1?c[0]:'1';return c.endsWith('+')?`${n}-fach positiv`:`${n}-fach negativ`;};
+  const R=['I','II','III','IV','V','VI','VII','VIII'];
+  let h='<div class="gh" style="grid-row:1;grid-column:1"></div>';
+  h+=`<div class="gh" style="grid-row:1;grid-column:2">I</div><div class="gh" style="grid-row:1;grid-column:3">II</div><div class="gh" style="grid-row:1;grid-column:4/14;font-weight:400">Nebengruppen</div>`;
+  for(let g=3;g<=8;g++)h+=`<div class="gh" style="grid-row:1;grid-column:${g+11}">${R[g-1]}</div>`;
+  for(let p=1;p<=6;p++)h+=`<div class="pl" style="grid-row:${p+1};grid-column:1">${p}</div>`;
+  h+='<div class="egn" style="grid-row:2/8;grid-column:19"><span>Edelgase bilden keine Ionen!</span></div>';
+  h+=ION.map((e,i)=>{const [r,c,z,name,ions,at]=e;const n=ions.length;const w=(100/n).toFixed(2);
+    const balls=ions.map(([sy,ch,d])=>`<span class="sl" style="width:${w}%"><i class="at" style="width:${Math.min(at*n,100).toFixed(1)}%"></i><u class="ball ${ch.endsWith('-')?'an':'ka'}" style="width:${(d*n).toFixed(1)}%"></u></span>`).join('');
+    const labs=n>1?`<span class="il dbl">${ions.map(([sy,ch])=>`<span class="sl" style="width:${w}%"><b>${hch(ch)}</b></span>`).join('')}</span><span class="isy"><b>${esc(ions[0][0])}</b></span>`:`<span class="il"><span class="sl" style="width:100%"><b>${esc(ions[0][0])}<sup>${hch(ions[0][1])}</sup></b></span></span>`;
+    return `<button type="button" class="io" data-i="${i}" style="grid-row:${r+1};grid-column:${c+1}" aria-label="${esc(name)}: ${ions.map(x=>x[0]+' '+chw(x[1])).join(' und ')}"><span class="inm" lang="de">${esc(name)}</span><span class="ib">${balls}</span>${labs}</button>`;}).join('');
+  $('ionGrid').innerHTML=h;
+  $('ionGrid').addEventListener('click',ev=>{const b=ev.target.closest('.io');if(!b)return;const [r,c,z,name,ions]=ION[+b.dataset.i];document.querySelectorAll('.ion .io.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const an=ions[0][1].endsWith('-');$('ionInfo').textContent=`${ions.map(x=>x[0]+usup(x[1])).join(' und ')} = ${ions.length>1?name+'en':name} · ${an?'Nichtmetall-Ion (grün)':'Metall-Ion'+(ions.length>1?'en':'')+' (rot)'} · Ordnungszahl ${z}`;});
+}
+
+/* ---------- build tasks ---------- */
+const ITEMS={};
+const reg=(n,it)=>{(ITEMS[n]=ITEMS[n]||[]).push(it);};
+const optsH=list=>'<option value="">wählen …</option>'+list.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');
+const SEL=(n,k,list,ans,label,rl)=>{reg(n,{k,kind:'sel',ans,rl:rl||label});return `<select data-k="${k}" id="${k}" aria-label="${esc(label)}">${optsH(list)}</select>`;};
+const TXT=(n,k,acc,show,label,formula)=>{reg(n,{k,kind:formula?'f':'txt',acc:acc.map(formula?fnorm:norm),ans:show,rl:label});return `<input data-k="${k}" id="${k}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(label)}">`;};
+const LET='abcdefgh';
+const src=t=>t.src?`<p class="src"><b>Im Heft:</b> ${t.src}</p>`:'';
+
+$('teil1Tasks').innerHTML=T1.map(t=>{
+  const f=t.fields.map(x=>`${x.label?`<p class="flabel">${x.label}</p>`:''}${x.img?`<img class="fimg" src="img/ghs-${x.img}.png" alt="Gefahrensymbol aus dem Heft" width="64" height="64">`:''}<textarea data-k="${x.k}" id="${x.k}" rows="${Math.max(3,Math.round(x.lines*.75))}" aria-label="${esc(x.label?plain(x.label):'Antwort zu Aufgabe '+t.n)}"></textarea>`).join('');
+  return `<section class="task" data-t="${t.n}" data-teil="1" id="a${t.n}"><div class="th"><b>Aufgabe ${t.n}</b><h3>${t.title}</h3><span class="p">offen · ${t.rubric.length} P.</span></div>${src(t)}${t.q}${f}
+  <div class="actions"><button class="main" data-submit="${t.n}">Abgeben</button><button data-model="m${t.n}" hidden>Musterlösung</button><span class="res" id="r${t.n}"></span></div>
+  <div class="model" id="m${t.n}"><b>Musterlösung:</b> ${t.model}</div><p class="nach" id="n${t.n}" hidden><b>Zum Nachlernen:</b> ${t.nach}</p></section>`;}).join('');
+
+$('teil2Tasks').innerHTML=T2.map(t=>{
+  let h=`<section class="task" data-t="${t.n}" data-teil="2" id="a${t.n}"><div class="th"><b>Aufgabe ${t.n}</b><h3>${t.title}</h3><span class="p" id="p${t.n}"></span></div>${src(t)}`;
+  let c=0;
+  t.parts.forEach((p,pi)=>{const L=LET[pi-(t.parts.slice(0,pi).filter(q=>q.kind==='svg').length)];
+    if(p.kind==='svg'){h+=p.svg;return;}
+    if(p.sub)h+=`<p class="sub">${p.sub}</p>`;if(p.hint)h+=`<p class="hint">${p.hint}</p>`;
+    if(p.kind==='rows'||p.kind==='formula'){
+      h+='<div class="rows">'+p.items.map((it,i)=>{const k=`t${t.n}${L}${i}`;c++;
+        const ctl=p.kind==='formula'?TXT(t.n,k,it[1],it[2],plain(it[0]),true):SEL(t.n,k,it[2]||p.opts,it[1],plain(it[0]));
+        return `<div class="row"><span>${c}. ${it[0]}</span><div>${ctl}</div></div>`;}).join('')+'</div>';}
+    else if(p.kind==='grid'){
+      h+=`<table class="stack${p.big?' big':''}"><thead><tr><th></th>${p.cols.map(x=>`<th>${x.h}</th>`).join('')}</tr></thead><tbody>`+p.items.map((it,i)=>{c++;
+        return `<tr><td><b class="f">${c}. ${it[0]}</b></td>`+p.cols.map((col,ci)=>{const k=`t${t.n}${L}${i}c${ci}`,a=it[1][ci],lab=plain(it[0])+' – '+col.h;
+          const ctl=col.txt?TXT(t.n,k,a.acc,a.show,lab,false):SEL(t.n,k,col.opts,a,lab);
+          return `<td data-l="${esc(col.h)}"><div class="cell">${ctl}</div></td>`;}).join('')+'</tr>';}).join('')+'</tbody></table>';}
+    else if(p.kind==='ghs'){
+      h+='<div class="ghs3">'+p.items.map((it,i)=>{const k=`t${t.n}${L}${i}`,ch=String.fromCharCode(65+i);c++;
+        return `<figure><img src="img/ghs-${it[0]}.png" alt="Gefahrensymbol ${ch}" width="72" height="72"><figcaption>${ch}</figcaption>${SEL(t.n,k,p.opts,it[1],'Bedeutung von Symbol '+ch,'Symbol '+ch)}</figure>`;}).join('')+'</div>';}
+  });
+  h+=`<div class="actions"><button class="main" data-check="${t.n}">Prüfen</button><span class="res" id="r${t.n}"></span></div><p class="nach" id="n${t.n}" hidden><b>Zum Nachlernen:</b> ${t.nach}</p></section>`;
+  return h;}).join('');
+
+const MAX={};T2.forEach(t=>{MAX[t.n]=(ITEMS[t.n]||[]).length;$('p'+t.n).textContent=MAX[t.n]+' P.';});
+const TOTAL2=Object.values(MAX).reduce((a,b)=>a+b,0);
+const PTS1=T1.reduce((a,t)=>a+t.rubric.length,0);
+
+/* restore values */
+document.querySelectorAll('[data-k]').forEach(el=>{if(S.v[el.dataset.k]!=null)el.value=S.v[el.dataset.k];});
+
+/* ---------- checks ---------- */
+const sec=n=>document.querySelector(`section.task[data-t="${n}"]`);
+const mark=(el,ok)=>{el.classList.toggle('right',ok);el.classList.toggle('wrong',!ok);return ok?1:0;};
+const fixNote=(el,text)=>{let n=el.nextElementSibling;if(!n||!n.classList.contains('fix')){n=document.createElement('span');n.className='fix';el.after(n);}n.textContent=text?'→ '+text:'';};
+const isOk=it=>{const v=$(it.k).value;return it.kind==='sel'?v===it.ans:it.kind==='f'?it.acc.includes(fnorm(v)):it.acc.includes(norm(v));};
+const grade=n=>(ITEMS[n]||[]).reduce((p,it)=>{const ok=isOk(it),el=$(it.k);fixNote(el,ok?'':String(it.ans));return p+mark(el,ok);},0);
+const wrongList=n=>(ITEMS[n]||[]).filter(it=>!isOk(it)).map(it=>[it.rl,$(it.k).value||'',String(it.ans)]);
+const empties=n=>(ITEMS[n]||[]).filter(it=>String($(it.k).value||'').trim()==='').length;
+const filled=n=>empties(n)<(ITEMS[n]||[]).length;
+const fieldsOf=n=>[...sec(n).querySelectorAll('textarea')];
+const t1done=()=>T1.every(t=>S.sub[t.n]);
+const t2done=()=>T2.every(t=>S.checked[t.n]);
+const lockTask=n=>{const s=sec(n);s.classList.add('locked');
+  s.querySelectorAll('select,input,textarea').forEach(el=>{el.disabled=true;});
+  const b=s.querySelector('[data-check],[data-submit]');if(b){b.disabled=true;b.textContent=b.dataset.submit?'Abgegeben ✓':'Geprüft ✓';}};
+const run=(n,quiet)=>{const p=grade(n);S.score[n]=p;S.checked[n]=1;
+  if(!quiet){S.wrong[n]=wrongList(n);S.ct[n]=now();}
+  lockTask(n);const r=$('r'+n);r.textContent=`${p} / ${MAX[n]} Punkte`+(p===MAX[n]?' · super!':'');r.className='res '+(p===MAX[n]?'good':'mid');
+  $('n'+n).hidden=false;
+  if(!quiet)save();};
+const submitOpen=(n,quiet)=>{if(!quiet)S.sub[n]=now();lockTask(n);const r=$('r'+n);
+  r.textContent='Abgegeben ✓ Die Musterlösung kommt, wenn alles fertig ist.';r.className='res good';if(!quiet)save();};
+const applyGates=()=>{const open2=t1done(),all=open2&&t2done();
+  T2.forEach(t=>{const s=sec(t.n);s.classList.toggle('wait',!open2);
+    if(!S.checked[t.n])s.querySelectorAll('select,input,[data-check]').forEach(el=>{el.disabled=!open2;});});
+  $('gate2').hidden=open2;
+  T1.forEach(t=>{const b=sec(t.n).querySelector('[data-model]');b.hidden=!(all&&S.sub[t.n]);$('n'+t.n).hidden=!all;
+    if(all&&S.sub[t.n]){const r=$('r'+t.n);r.textContent='Abgegeben ✓';}});
+  const box=$('allDone');box.hidden=!all;
+  if(all){const p=Object.values(S.score).reduce((a,b)=>a+b,0);box.innerHTML=`Fertig! Kurz-Check: ${p} / ${TOTAL2} Punkte. Die Musterlösungen zu Teil 1 sind jetzt offen. Vergiss nicht: <a href="#senden">Antworten abschicken</a>.`;}
+};
+const total=()=>{const n1=T1.filter(t=>S.sub[t.n]).length,n2=Object.keys(S.checked).length,p=Object.values(S.score).reduce((a,b)=>a+b,0);
+  $('score').textContent=`Teil 1: ${n1} / ${T1.length} abgegeben`;
+  $('done').textContent=t1done()?`Teil 2: ${p} / ${TOTAL2} Punkte · ${n2} von ${T2.length} geprüft`:'Teil 2: noch zu';
+  $('meter').style.width=((n1+n2)/(T1.length+T2.length)*100)+'%';
+  applyGates();};
+
+/* two-tap confirmation */
+let armed=null,armT=null;
+const disarm=()=>{if(armed){const b=armed;armed=null;clearTimeout(armT);const n=+(b.dataset.check||b.dataset.submit);if(!S.checked[n]&&!S.sub[n]){b.textContent=b.dataset.submit?'Abgeben':'Prüfen';const r=$('r'+n);r.textContent='';r.className='res';}}};
+const arm=(b,n,msg)=>{disarm();armed=b;b.textContent='Sicher? Nochmal tippen';const r=$('r'+n);r.textContent=msg;r.className='res warn';armT=setTimeout(disarm,8000);};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.check){const n=+b.dataset.check;if(S.checked[n]||!t1done())return;const r=$('r'+n);
+    if(!filled(n)){disarm();r.textContent='Erst ausfüllen, dann prüfen.';r.className='res warn';return;}
+    if(armed!==b){const e2=empties(n);arm(b,n,(e2?`${e2} ${e2===1?'Feld ist':'Felder sind'} noch leer. `:'')+'Du hast nur einen Versuch. Danach kannst du nichts mehr ändern.');return;}
+    disarm();run(n);total();}
+  else if(b.dataset.submit){const n=+b.dataset.submit;if(S.sub[n])return;const r=$('r'+n);const fs=fieldsOf(n);
+    if(fs.some(t=>t.value.trim().length<5)){disarm();r.textContent=fs.length>1?'Schreib erst in jedes Feld etwas.':'Schreib erst deine Antwort.';r.className='res warn';return;}
+    if(armed!==b){const short=fs.some(t=>t.value.trim().length<40);arm(b,n,(short?'Deine Antwort ist sehr kurz. ':'')+'Abgeben? Danach kannst du den Text nicht mehr ändern.');return;}
+    disarm();submitOpen(n);total();
+    if(t1done()){$('gate2').hidden=true;}}
+  else if(b.dataset.model){const m=$(b.dataset.model);m.classList.toggle('show');b.textContent=m.classList.contains('show')?'Musterlösung verbergen':'Musterlösung';}
+});
+const onEdit=e=>{const el=e.target;if(el.dataset&&el.dataset.k&&!el.disabled){if(!S.t0)S.t0=now();S.v[el.dataset.k]=el.value;save();}};
+document.addEventListener('input',onEdit);
+document.addEventListener('change',onEdit);
+
+/* ---------- Karteikarten-Stand (same site, same browser) ---------- */
+const DECKN={elemente:'Elemente',seiten:'Links/rechts',trennen:'Trennen',gemische:'Reinstoff/Gemisch',ionen:'Atome/Ionen',stolper:'Stolpersteine',erklaeren:'Erklär-Aufgaben'};
+const DECKS={elemente:16,seiten:14,trennen:16,gemische:16,ionen:14,stolper:9,erklaeren:10};
+const fmt=ts=>new Date(ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const cards=()=>{const d=LSget(K_SRS,null);if(!d||!d.c)return null;
+  const lv=x=>!x?'neu':(x.s!=='review'||x.lg<=2)?'wack':x.ivl>=3?'sicher':'gut';
+  const per={},tot={sicher:0,gut:0,wack:0,neu:0},wack=[];
+  Object.keys(DECKS).forEach(k=>{per[k]={sicher:0,gut:0,wack:0,neu:0};for(let i=0;i<DECKS[k];i++){const id=k+'-'+i,l=lv(d.c[id]);per[k][l]++;tot[l]++;if(l==='wack')wack.push(id);}});
+  const h=Array.isArray(d.h)?d.h:[];const ds=new Date();ds.setHours(0,0,0,0);const from=ds.getTime()-6*864e5;
+  const wk=h.filter(x=>x[0]*1000>=from),ok=wk.filter(x=>x[2]>1).length;
+  const days=new Set(h.map(x=>new Date(x[0]*1000).toDateString())).size;
+  const last=h.length?Math.max(...h.map(x=>x[0]))*1000:0;
+  return {per,tot,wack,answers:h.length,days,last,wk:wk.length,q:wk.length?Math.round(ok/wk.length*100):null};};
+const cardLines=()=>{const c=cards();if(!c)return ['Keine Karteikarten-Daten in diesem Browser.'];
+  const L=[`Karten (95): sicher ${c.tot.sicher} · gut ${c.tot.gut} · wackelig ${c.tot.wack} · neu ${c.tot.neu}`,
+    `Antworten insgesamt: ${c.answers} an ${c.days} Tag(en)`+(c.last?` · zuletzt ${fmt(c.last)}`:''),
+    `Letzte 7 Tage: ${c.wk} Antworten`+(c.q!=null?` · ${c.q} % gewusst`:''),
+    'Je Stapel (sicher/gut/wackelig/neu): '+Object.keys(DECKS).map(k=>`${DECKN[k]} ${c.per[k].sicher}/${c.per[k].gut}/${c.per[k].wack}/${c.per[k].neu}`).join(' · ')];
+  if(c.wack.length)L.push('Wackelige Karten: '+c.wack.join(', '));
+  return L;};
+
+/* ---------- report and sending ---------- */
+const device=()=>{const u=navigator.userAgent;return /iPhone/.test(u)?'iPhone':(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))?'iPad':/Android/.test(u)?'Android':/CrOS/.test(u)?'Chromebook':/Windows/.test(u)?'Windows':/Mac OS X/.test(u)?'Mac':/Linux/.test(u)?'Linux':'unbekannt';};
+const SUBJ='Chemie Runde 6 – Antworten';
+const shortLab=l=>{const p=plain(l||'');const m=p.match(/^([a-d]\))/);return m?m[1]:p+':';};
+const report=()=>{const n1=T1.filter(t=>S.sub[t.n]).length,n2=Object.keys(S.checked).length,p=Object.values(S.score).reduce((a,b)=>a+b,0);
+  const L=['CHEMIE RUNDE 6 – ANTWORTEN','Geschickt: '+fmt(now())+' · Gerät: '+device(),'Begonnen: '+(S.t0?fmt(S.t0):'–'),
+    `Teil 1 (Erklären): ${n1} von ${T1.length} abgegeben`,`Teil 2 (Kurz-Check): ${n2} von ${T2.length} geprüft · ${p} / ${TOTAL2} Punkte`,'',
+    '=== TEIL 1 · ERKLÄREN (Claude korrigiert) ==='];
+  T1.forEach(t=>{L.push('',`[${t.n}] ${t.title} – `+(S.sub[t.n]?'abgegeben '+fmt(S.sub[t.n]):'NICHT abgegeben'));
+    t.fields.forEach(f=>{const v=String(S.v[f.k]||'').trim().replace(/\s*\n\s*/g,' / ');L.push((f.label?shortLab(f.label)+' ':'')+(v||'(leer)'));});});
+  L.push('','=== TEIL 2 · KURZ-CHECK ===');
+  T2.forEach(t=>{if(!S.checked[t.n]){L.push(`[${t.n}] ${t.title}: nicht geprüft`);return;}
+    const w=S.wrong[t.n]||[];L.push(`[${t.n}] ${t.title}: ${S.score[t.n]} / ${MAX[t.n]}`+(w.length?'':' – alles richtig')+(S.ct[t.n]?` (${fmt(S.ct[t.n])})`:''));
+    w.forEach(x=>L.push(`  falsch: ${x[0]}: „${x[1]||'leer'}“ – richtig: ${x[2]}`));});
+  L.push('','=== KARTEIKARTEN (in diesem Browser) ===',...cardLines());
+  const body=L.join('\n');
+  return body+'\n\nPrüfcode: '+cyrb53(body.replace(/\s+/g,''),61);};
+const updateSend=()=>{const n1=T1.filter(t=>S.sub[t.n]).length,n2=Object.keys(S.checked).length;
+  $('sendState').textContent=(n1===T1.length&&n2===T2.length)?'Alles fertig. Jetzt abschicken!':`Noch nicht fertig: ${n1} von ${T1.length} Erklär-Aufgaben abgegeben, ${n2} von ${T2.length} Kurz-Checks geprüft. Du kannst trotzdem schon schicken und später noch einmal.`;
+  $('sendText').value=report();
+  const c=cards();$('cardSum').textContent=c?`Mitgeschickt wird auch dein Karteikarten-Stand aus diesem Browser: ${c.tot.sicher+c.tot.gut} von 95 Karten sitzen, ${c.tot.wack} sind wackelig, ${c.tot.neu} noch neu.`:'In diesem Browser gibt es keinen Karteikarten-Stand. Wenn du die Karten auf einem anderen Gerät lernst, ist das normal.';};
+const sent=how=>{S.sent=(S.sent||[]).concat([[now(),how]]);save();};
+$('mailBtn').addEventListener('click',()=>{const body=report().replace(/\n/g,'\r\n');sent('mail');
+  location.href='mailto:?subject='+encodeURIComponent(SUBJ)+'&body='+encodeURIComponent(body);
+  const m=$('sendMsg');m.className='res mid';m.textContent='Dein E-Mail-Programm sollte jetzt aufgehen. Trag die Gmail-Adresse deiner Eltern ein und tippe auf Senden.';});
+if(navigator.share){$('shareBtn').hidden=false;$('shareBtn').addEventListener('click',async()=>{const m=$('sendMsg');
+  try{await navigator.share({title:SUBJ,text:SUBJ+'\n\n'+report()});sent('share');m.className='res good';m.textContent='Geteilt.';}
+  catch(e){if(e&&e.name==='AbortError')return;m.className='res warn';m.textContent='Teilen hat nicht geklappt. Nimm „Text kopieren“.';}});}
+$('copyBtn').addEventListener('click',async()=>{const m=$('sendMsg'),txt=SUBJ+'\n\n'+report();let ok=false;
+  try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){}
+  if(!ok){const ta=$('sendText');ta.closest('details').open=true;ta.value=txt;ta.focus();ta.select();try{ok=document.execCommand('copy');}catch(e){}}
+  if(ok)sent('copy');
+  m.className='res '+(ok?'good':'warn');m.textContent=ok?'Kopiert. Jetzt in eine E-Mail an deine Eltern einfügen.':'Kopieren ging nicht. Markiere den Text unter „Was wird geschickt?“ und kopiere ihn selbst.';});
+
+/* ---------- first paint ---------- */
+const paintAll=()=>{T2.forEach(t=>{if(S.checked[t.n])run(t.n,true);});T1.forEach(t=>{if(S.sub[t.n])submitOpen(t.n,true);});total();updateSend();};
+
+/* ---------- lock ---------- */
+let started=false;
+const unlock=()=>{$('lock').hidden=true;$('app').hidden=false;if(!started){started=true;paintAll();}};
+$('lockForm').addEventListener('submit',e=>{e.preventDefault();
+  if(hashPw($('pw').value)===HASH){$('lockMsg').textContent='';if($('remember').checked)LSset(K_OK,HASH);$('pw').value='';unlock();}
+  else{$('lockMsg').textContent='Das Passwort stimmt nicht. Frag deine Eltern.';$('pw').select();}});
+if(LSget(K_OK,'')===HASH)unlock();else{$('lock').hidden=false;}
+window.addEventListener('storage',e=>{if(e.key===K_SRS)updateSend();});
+}
+</script>
+</body>
+</html>
