@@ -64,6 +64,10 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .go button.wk{color:var(--rd);border-color:var(--rd)}
 .go button:disabled{opacity:.45;cursor:default}
 .go span{font-weight:400;font-size:14px;white-space:nowrap}
+.r6{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:10px;border-radius:12px;padding:12px 16px;min-height:52px;background:var(--pale);color:var(--ink);text-decoration:none;border:2px dashed var(--rd);font-size:16px}
+.r6 b{color:var(--rd);font-weight:600}
+.r6 .r6s{font-size:14px;color:var(--mut)}
+.r6:hover{border-style:solid}
 .sec{font:600 22px "Space Grotesk",sans-serif;margin:26px 0 10px}
 .decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .deck{display:grid;gap:6px;text-align:left;background:var(--pale);color:var(--ink);border:0;border-radius:14px;padding:16px;min-height:140px}
@@ -349,6 +353,7 @@ table.dk{width:100%;border-collapse:collapse;font-size:14.5px}
             <p class="msg" id="todayMsg"></p>
           </div>
           <div class="go" id="goBtns"></div>
+          <a class="r6" href="runde6/"><span><b>Neu: Runde 6</b> „Sitzt es jetzt?“</span><span class="r6s">Erklären + Kurz-Check →</span></a>
         </div>
       </div>
       <p class="sec">Stapel</p>
@@ -358,6 +363,7 @@ table.dk{width:100%;border-collapse:collapse;font-size:14.5px}
         <p>Funciona como o Anki: depois de virar a carta, ele marca Nochmal (errou), Schwer (difícil), Gut (bom) ou Leicht (fácil). O que ele erra volta em minutos; o que acerta volta em dias, cada vez mais espaçado. „Heute lernen“ mostra só o que vence hoje.</p>
         <p>Na aba „Fortschritt“ dá para ver se ele está indo bem: cartas seguras, taxa de acerto, dias seguidos e as cartas mais difíceis. O botão „Für die Eltern kopieren“ gera um resumo em português para ele mandar para vocês.</p>
         <p>O progresso fica salvo no navegador de cada aparelho. Para levar do celular para o computador, ele usa „Auf anderes Gerät übertragen“ na aba Fortschritt.</p>
+        <p>O botão „Neu: Runde 6“ abre a nova rodada de perguntas (mesma senha). No fim dela, ele envia as respostas por e-mail para vocês.</p>
       </details>
     </section>
 
@@ -846,7 +852,7 @@ const renderHome=()=>{const t=now(),k=counts(ALL,t,true);
   g.append(goBtn('Meine Fehler aus Runde 5',err.length,'',()=>start(err,'Meine Fehler aus Runde 5')));
   g.append(goBtn('Wackelkandidaten',hard.length,'wk',()=>start(hardCards(),'Wackelkandidaten'),!hard.length));
   $('decks').innerHTML=DECKS.map((d,i)=>{const cs=ALL.filter(c=>c.deck===d),q=counts(cs,t,false);
-    return `<button type="button" class="deck" data-d="${i}"><h3>${i+1} · ${d.title}</h3>${d.src?`<span class="s">${d.src}</span>`:''}<span class="m"><span class="n-new">${q.n} neu</span><span class="n-lrn">${q.l} lernen</span><span class="n-rev">${q.r} wiederholen</span></span>${stkHtml(cs)}</button>`;}).join('');
+    return `<button type="button" class="deck" data-d="${i}"><h3>${i+1} · ${d.title}</h3><span class="s">${d.src}</span><span class="m"><span class="n-new">${q.n} neu</span><span class="n-lrn">${q.l} lernen</span><span class="n-rev">${q.r} wiederholen</span></span>${stkHtml(cs)}</button>`;}).join('');
 };
 $('decks').addEventListener('click',e=>{const b=e.target.closest('.deck');if(!b)return;const d=DECKS[+b.dataset.d];start(ALL.filter(c=>c.deck===d),d.title);});
 $('todayBtn').addEventListener('click',()=>startToday());
